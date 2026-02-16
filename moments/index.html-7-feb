@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Moments - Marwa & Zaki</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co.com/zVprynPS/married-couple.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-plum: #8B5D6B;
+            --wine-red: #6B3E48;
+            --dark-olive: #6B6E4A;
+            --sage-muted: #8A9B7A;
+            --dusty-rose: #C89BA3;
+            --mauve: #A8808A;
+            --cream-dark: #F5E9DC;
+            --warm-cream: #F0E4D7;
+            --white: #FFFFFF;
+            --dark: #3A3A3A;
+            --text-secondary: #6A6A6A;
+            --gradient-start: #8B5D6B;
+            --gradient-mid: #7A5366;
+            --gradient-end: #6B6E4A;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--warm-cream);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            margin-bottom: 8px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .stats-bar {
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream-dark) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(139, 93, 107, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 50%;
+            background: var(--mauve);
+            opacity: 0.3;
+        }
+
+        .stat-item:last-child::after {
+            display: none;
+        }
+
+        .stat-item .number {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--deep-plum);
+            font-family: 'Cormorant Garamond', serif;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item .label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+        }
+
+        /* SLIDESHOW SECTION */
+        .slideshow-section {
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream-dark) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(139, 93, 107, 0.1);
+        }
+
+        .slideshow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .slideshow-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--deep-plum);
+            font-weight: 500;
+        }
+
+        .fullscreen-btn {
+            background: var(--deep-plum);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .fullscreen-btn:hover {
+            background: var(--wine-red);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--dark);
+        }
+
+        .slideshow-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slideshow-image.active {
+            opacity: 1;
+        }
+
+        .slideshow-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 12px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            /* BUG FIX 3: Add transition for fade effect */
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        /* BUG FIX 3: Add hidden state for controls */
+        .slideshow-controls.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .slideshow-nav {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .slideshow-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .slideshow-pause {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .slideshow-pause:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .slideshow-counter {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .slideshow-info-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--white);
+            padding: 12px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            /* BUG FIX 3: Add transition for fade effect */
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        /* BUG FIX 3: Add hidden state for info overlay */
+        .slideshow-info-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .slideshow-info-overlay .uploader {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .slideshow-info-overlay .date {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Fullscreen slideshow styles */
+        .slideshow-fullscreen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 10000;
+        }
+
+        .slideshow-fullscreen.active {
+            display: block;
+        }
+
+        .slideshow-fullscreen .slideshow-container {
+            height: 100vh;
+            /* BUG FIX 3: Make container handle mouse events for hiding controls */
+            cursor: none;
+        }
+
+        /* BUG FIX 3: Show cursor when hovering over controls */
+        .slideshow-fullscreen .slideshow-controls,
+        .slideshow-fullscreen .fullscreen-close {
+            cursor: pointer;
+        }
+
+        .slideshow-fullscreen .fullscreen-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+            transition: all 0.3s ease;
+        }
+
+        .slideshow-fullscreen .fullscreen-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .slideshow-empty {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        .slideshow-empty i {
+            font-size: 4rem;
+            opacity: 0.3;
+            margin-bottom: 15px;
+        }
+
+        .filter-bar {
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream-dark) 100%);
+            padding: 20px 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(139, 93, 107, 0.1);
+        }
+
+        .filter-bar select {
+            padding: 10px 18px;
+            border: 2px solid var(--mauve);
+            border-radius: 10px;
+            background: var(--white);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-bar select:hover {
+            border-color: var(--deep-plum);
+        }
+
+        .filter-bar select:focus {
+            outline: none;
+            border-color: var(--dark-olive);
+            box-shadow: 0 0 0 3px rgba(107, 110, 74, 0.1);
+        }
+
+        .gallery-section {
+            margin-bottom: 40px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(139, 93, 107, 0.1);
+            cursor: pointer;
+            animation: photoFadeIn 0.6s ease;
+        }
+
+        @keyframes photoFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .photo-card.new-photo {
+            animation: newPhotoPopup 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes newPhotoPopup {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(-10deg);
+            }
+
+            50% {
+                transform: scale(1.15) rotate(5deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(139, 93, 107, 0.3);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .photo-info {
+            padding: 15px 18px;
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--white) 100%);
+        }
+
+        .photo-info .uploader {
+            font-weight: 600;
+            color: var(--deep-plum);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .photo-info .date {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .loading i {
+            font-size: 3rem;
+            color: var(--deep-plum);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-secondary);
+            background: var(--white);
+            border-radius: 20px;
+            border: 3px dashed var(--mauve);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--dark-olive);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .upload-section {
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream-dark) 100%);
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(139, 93, 107, 0.15);
+        }
+
+        .upload-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            color: var(--deep-plum);
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--wine-red);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+            background: var(--cream-dark);
+            border-color: var(--dark-olive);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-area.uploading {
+            border-color: var(--dark-olive);
+            background: linear-gradient(135deg, var(--cream-dark), var(--white));
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--wine-red);
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: var(--text-secondary);
+            margin: 8px 0;
+        }
+
+        .upload-note {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid var(--mauve);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--white);
+            cursor: pointer;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: var(--white);
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .lightbox-info {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .lightbox-delete {
+            position: absolute;
+            top: 20px;
+            right: 80px;
+            font-size: 2rem;
+            color: var(--wine-red);
+            cursor: pointer;
+            z-index: 10000;
+            background: rgba(255, 255, 255, 0.9);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-delete:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--dark-olive), var(--deep-plum));
+            color: var(--white);
+            padding: 18px 28px;
+            border-radius: 15px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.5s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .notification.show {
+            display: flex;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification i {
+            font-size: 1.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .photo-card img {
+                height: 200px;
+            }
+
+            .upload-section {
+                padding: 30px 20px;
+            }
+
+            .stats-bar {
+                padding: 20px;
+            }
+
+            .stat-item .number {
+                font-size: 1.8rem;
+            }
+
+            .slideshow-container {
+                height: 300px;
+            }
+
+            .slideshow-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .slideshow-controls {
+                padding: 10px 15px;
+                gap: 10px;
+            }
+
+            .slideshow-nav {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>💐 Wedding Moments</h1>
+        <p>Marwa & Zaki - February 15, 2026</p>
+        <a href="https://marwazaki.life" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Main Site
+        </a>
+    </div>
+
+    <div class="container">
+        <!-- STATS BAR -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="number" id="totalPhotos">0</div>
+                <div class="label">Photos</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="totalUploaders">0</div>
+                <div class="label">Contributors</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="lastUpdate">Just now</div>
+                <div class="label">Last Update</div>
+            </div>
+        </div>
+
+        <!-- SLIDESHOW SECTION -->
+        <div class="slideshow-section">
+            <div class="slideshow-header">
+                <h2>✨ Featured Moments</h2>
+                <button class="fullscreen-btn" onclick="openFullscreenSlideshow()">
+                    <i class="fas fa-expand"></i> Fullscreen
+                </button>
+            </div>
+            <div class="slideshow-container" id="slideshowContainer">
+                <div class="slideshow-empty">
+                    <i class="fas fa-images"></i>
+                    <p>No photos to display yet</p>
+                </div>
+            </div>
+            <div class="slideshow-controls" id="slideshowControls" style="display: none;">
+                <button class="slideshow-nav" onclick="prevSlide()">❮</button>
+                <button class="slideshow-pause" id="slideshowPauseBtn" onclick="toggleSlideshow()">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <div class="slideshow-counter" id="slideshowCounter">1 / 1</div>
+                <button class="slideshow-nav" onclick="nextSlide()">❯</button>
+            </div>
+        </div>
+
+        <!-- FILTER BAR -->
+        <div class="filter-bar">
+            <label style="color: var(--text-secondary); font-weight: 500; font-size: 0.9rem;">Sort:</label>
+            <select id="sortFilter">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+            </select>
+            <label
+                style="color: var(--text-secondary); font-weight: 500; margin-left: 15px; font-size: 0.9rem;">Filter:</label>
+            <select id="uploaderFilter">
+                <option value="all">All Contributors</option>
+            </select>
+        </div>
+
+        <!-- GALLERY SECTION -->
+        <div class="gallery-section">
+            <div class="gallery" id="gallery">
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p style="margin-top: 15px;">Loading beautiful moments...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- UPLOAD SECTION -->
+        <div class="upload-section">
+            <h2>📸 Share Your Moment</h2>
+            <div class="upload-area" id="uploadArea" onclick="triggerFileInput()">
+                <input type="file" id="photoInput" accept="image/*" multiple style="display: none;">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 10px;">Click to Upload Photos</p>
+                <p style="font-size: 1rem;">or drag and drop your images here</p>
+                <p style="font-size: 0.85rem; margin-top: 10px; opacity: 0.7;">JPG, PNG • Max 10MB per photo</p>
+            </div>
+            <div class="upload-note">
+                <strong>📌 Note:</strong> Photos are shared publicly with all guests. Keep them family-friendly and
+                appropriate for the celebration!
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW PHOTO NOTIFICATION -->
+    <div class="notification" id="notification">
+        <i class="fas fa-camera"></i>
+        <div>
+            <strong>New photo added!</strong>
+            <div style="font-size: 0.9rem; opacity: 0.95;">by <span id="notifUploader"></span></div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN SLIDESHOW -->
+    <div class="slideshow-fullscreen" id="slideshowFullscreen">
+        <button class="fullscreen-close" onclick="closeFullscreenSlideshow()">×</button>
+        <div class="slideshow-container" id="slideshowContainerFull">
+            <!-- Photos will be loaded here -->
+        </div>
+        <div class="slideshow-controls" id="slideshowControlsFull">
+            <button class="slideshow-nav" onclick="prevSlide(true)">❮</button>
+            <button class="slideshow-pause" id="slideshowPauseBtnFull" onclick="toggleSlideshow(true)">
+                <i class="fas fa-pause"></i> Pause
+            </button>
+            <div class="slideshow-counter" id="slideshowCounterFull">1 / 1</div>
+            <button class="slideshow-nav" onclick="nextSlide(true)">❯</button>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">×</span>
+        <span class="lightbox-delete" id="lightboxDelete" onclick="deleteCurrentPhoto()">
+            <i class="fas fa-trash"></i>
+        </span>
+        <span class="lightbox-nav lightbox-prev" onclick="changePhoto(-1)">❮</span>
+        <span class="lightbox-nav lightbox-next" onclick="changePhoto(1)">❯</span>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-info">
+                <div id="lightboxUploader" style="font-weight: 600; margin-bottom: 5px;"></div>
+                <div id="lightboxDate" style="font-size: 0.9rem; opacity: 0.9;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://marwazaki.life/api';
+        const ADMIN_PASSWORD = 'marwazaki2026';
+        let allPhotos = [];
+        let filteredPhotos = [];
+        let currentPhotoIndex = 0;
+        let previousPhotoCount = 0;
+
+        let currentSlideIndex = 0;
+        let slideshowInterval = null;
+        let isSlideShowPlaying = true;
+        const SLIDESHOW_INTERVAL = 5000;
+
+        // BUG FIX 2: Track photo IDs to detect deletions
+        let previousPhotoIds = new Set();
+        const POLLING_INTERVAL = 3000;
+
+        // BUG FIX 3: Fullscreen mouse movement tracking
+        let fullscreenMouseTimeout;
+        let isFullscreenActive = false;
+
+        async function loadPhotos(isAutoRefresh = false) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/photos`);
+                const data = await response.json();
+
+                if (data.success && data.photos && data.photos.length > 0) {
+                    const newPhotoCount = data.photos.length;
+                    const currentPhotoIds = new Set(data.photos.map(p => p.id));
+
+                    // BUG FIX 2: Detect deleted photos
+                    if (isAutoRefresh && previousPhotoIds.size > 0) {
+                        const deletedPhotos = [...previousPhotoIds].filter(id => !currentPhotoIds.has(id));
+                        if (deletedPhotos.length > 0) {
+                            console.log('Photos deleted:', deletedPhotos.length);
+                            // Force refresh slideshow and gallery
+                            allPhotos = data.photos;
+                            previousPhotoIds = currentPhotoIds;
+                            previousPhotoCount = newPhotoCount;
+                            updateStats();
+                            updateUploaderFilter();
+                            applyFilters(false);
+                            initSlideshow();
+                            return;
+                        }
+                    }
+
+                    // Check for new photos
+                    if (isAutoRefresh && newPhotoCount > previousPhotoCount) {
+                        const newPhotos = data.photos.slice(0, newPhotoCount - previousPhotoCount);
+                        newPhotos.forEach((photo, index) => {
+                            setTimeout(() => {
+                                showNewPhotoNotification(photo);
+                            }, index * 1000);
+                        });
+                    }
+
+                    previousPhotoCount = newPhotoCount;
+                    previousPhotoIds = currentPhotoIds;
+                    allPhotos = data.photos;
+                    updateStats();
+                    updateUploaderFilter();
+                    applyFilters(isAutoRefresh && newPhotoCount > allPhotos.length);
+                    initSlideshow();
+                } else {
+                    allPhotos = [];
+                    previousPhotoIds = new Set();
+                    previousPhotoCount = 0;
+                    showEmptyState();
+                    initSlideshow();
+                }
+            } catch (error) {
+                console.error('Error loading photos:', error);
+                if (!isAutoRefresh) showEmptyState();
+            }
+        }
+
+        function showNewPhotoNotification(photo) {
+            const notif = document.getElementById('notification');
+            const uploaderSpan = document.getElementById('notifUploader');
+            uploaderSpan.textContent = photo.uploaderName || 'Guest';
+
+            notif.classList.add('show');
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 5000);
+        }
+
+        function updateStats() {
+            document.getElementById('totalPhotos').textContent = allPhotos.length;
+
+            const uniqueUploaders = [...new Set(allPhotos.map(p => p.uploaderName))];
+            document.getElementById('totalUploaders').textContent = uniqueUploaders.length;
+
+            if (allPhotos.length > 0) {
+                const latestPhoto = allPhotos[0];
+                const timeDiff = Date.now() - new Date(latestPhoto.timestamp).getTime();
+                const minutes = Math.floor(timeDiff / 60000);
+                const hours = Math.floor(timeDiff / 3600000);
+                const days = Math.floor(timeDiff / 86400000);
+
+                let timeText = 'Just now';
+                if (days > 0) timeText = `${days}d ago`;
+                else if (hours > 0) timeText = `${hours}h ago`;
+                else if (minutes > 0) timeText = `${minutes}m ago`;
+
+                document.getElementById('lastUpdate').textContent = timeText;
+            }
+        }
+
+        function updateUploaderFilter() {
+            const uploaders = [...new Set(allPhotos.map(p => p.uploaderName))];
+            const select = document.getElementById('uploaderFilter');
+
+            const currentValue = select.value;
+            select.innerHTML = '<option value="all">All Contributors</option>';
+
+            uploaders.forEach(uploader => {
+                const option = document.createElement('option');
+                option.value = uploader;
+                option.textContent = uploader || 'Guest';
+                select.appendChild(option);
+            });
+
+            select.value = currentValue;
+        }
+
+        function applyFilters(hasNewPhotos = false) {
+            const sortValue = document.getElementById('sortFilter').value;
+            const uploaderValue = document.getElementById('uploaderFilter').value;
+
+            filteredPhotos = [...allPhotos];
+
+            if (uploaderValue !== 'all') {
+                filteredPhotos = filteredPhotos.filter(p => p.uploaderName === uploaderValue);
+            }
+
+            if (sortValue === 'oldest') {
+                filteredPhotos.reverse();
+            }
+
+            displayGallery(hasNewPhotos);
+        }
+
+        function displayGallery(hasNewPhotos = false) {
+            const gallery = document.getElementById('gallery');
+
+            if (filteredPhotos.length === 0) {
+                showEmptyState();
+                return;
+            }
+
+            gallery.innerHTML = '';
+
+            filteredPhotos.forEach((photo, index) => {
+                const card = document.createElement('div');
+                card.className = 'photo-card';
+
+                if (hasNewPhotos && index === 0) {
+                    card.classList.add('new-photo');
+                }
+
+                card.onclick = () => openLightbox(index);
+
+                const img = document.createElement('img');
+                img.src = photo.url;
+                img.alt = `Photo by ${photo.uploaderName}`;
+                img.loading = 'lazy';
+
+                const info = document.createElement('div');
+                info.className = 'photo-info';
+
+                const uploader = document.createElement('div');
+                uploader.className = 'uploader';
+                uploader.textContent = photo.uploaderName || 'Guest';
+
+                const date = document.createElement('div');
+                date.className = 'date';
+                const photoDate = new Date(photo.timestamp);
+                date.textContent = photoDate.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                info.appendChild(uploader);
+                info.appendChild(date);
+                card.appendChild(img);
+                card.appendChild(info);
+                gallery.appendChild(card);
+            });
+        }
+
+        function showEmptyState() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = `
+                <div class="empty-state" style="grid-column: 1/-1;">
+                    <i class="fas fa-images"></i>
+                    <p style="font-size: 1.2rem; margin-bottom: 10px; font-weight: 500;">No photos yet</p>
+                    <p>Be the first to share a beautiful moment from the celebration!</p>
+                </div>
+            `;
+        }
+
+        // SLIDESHOW FUNCTIONS
+        function initSlideshow() {
+            const container = document.getElementById('slideshowContainer');
+            const controls = document.getElementById('slideshowControls');
+
+            if (allPhotos.length === 0) {
+                container.innerHTML = `
+                    <div class="slideshow-empty">
+                        <i class="fas fa-images"></i>
+                        <p>No photos to display yet</p>
+                    </div>
+                `;
+                controls.style.display = 'none';
+                stopSlideshow();
+                return;
+            }
+
+            // Reset to first slide if current index is out of bounds
+            if (currentSlideIndex >= allPhotos.length) {
+                currentSlideIndex = 0;
+            }
+
+            controls.style.display = 'flex';
+            renderSlideshow();
+            if (isSlideShowPlaying) {
+                startSlideshow();
+            }
+        }
+
+        function renderSlideshow(isFullscreen = false) {
+            const container = isFullscreen
+                ? document.getElementById('slideshowContainerFull')
+                : document.getElementById('slideshowContainer');
+
+            container.innerHTML = '';
+
+            if (allPhotos.length === 0) return;
+
+            allPhotos.forEach((photo, index) => {
+                const img = document.createElement('img');
+                img.src = photo.url;
+                img.className = 'slideshow-image';
+                if (index === currentSlideIndex) {
+                    img.classList.add('active');
+                }
+                container.appendChild(img);
+
+                if (index === currentSlideIndex) {
+                    const infoOverlay = document.createElement('div');
+                    infoOverlay.className = 'slideshow-info-overlay';
+                    infoOverlay.id = isFullscreen ? 'slideshowInfoFull' : 'slideshowInfo';
+                    infoOverlay.innerHTML = `
+                        <div class="uploader">${photo.uploaderName || 'Guest'}</div>
+                        <div class="date">${new Date(photo.timestamp).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })}</div>
+                    `;
+                    container.appendChild(infoOverlay);
+                }
+            });
+
+            updateSlideshowCounter(isFullscreen);
+        }
+
+        function startSlideshow() {
+            // BUG FIX 2: Always clear existing interval first
+            stopSlideshow();
+
+            if (isSlideShowPlaying && allPhotos.length > 1) {
+                slideshowInterval = setInterval(() => {
+                    // Check if we're in fullscreen or regular mode
+                    const isFullscreen = document.getElementById('slideshowFullscreen').classList.contains('active');
+                    nextSlide(isFullscreen);
+                }, SLIDESHOW_INTERVAL);
+            }
+        }
+
+        function stopSlideshow() {
+            if (slideshowInterval) {
+                clearInterval(slideshowInterval);
+                slideshowInterval = null;
+            }
+        }
+
+        function stopSlideshow() {
+            if (slideshowInterval) {
+                clearInterval(slideshowInterval);
+                slideshowInterval = null;
+            }
+        }
+
+        function nextSlide(isFullscreen = false) {
+            if (allPhotos.length === 0) return;
+
+            currentSlideIndex = (currentSlideIndex + 1) % allPhotos.length;
+            updateSlideshow(isFullscreen);
+        }
+
+        function prevSlide(isFullscreen = false) {
+            if (allPhotos.length === 0) return;
+
+            currentSlideIndex = (currentSlideIndex - 1 + allPhotos.length) % allPhotos.length;
+            updateSlideshow(isFullscreen);
+        }
+
+        function updateSlideshow(isFullscreen = false) {
+            const container = isFullscreen
+                ? document.getElementById('slideshowContainerFull')
+                : document.getElementById('slideshowContainer');
+
+            const images = container.querySelectorAll('.slideshow-image');
+            const infoOverlay = container.querySelector('.slideshow-info-overlay');
+
+            images.forEach((img, index) => {
+                img.classList.toggle('active', index === currentSlideIndex);
+            });
+
+            if (infoOverlay && allPhotos[currentSlideIndex]) {
+                const photo = allPhotos[currentSlideIndex];
+                infoOverlay.innerHTML = `
+                    <div class="uploader">${photo.uploaderName || 'Guest'}</div>
+                    <div class="date">${new Date(photo.timestamp).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })}</div>
+                `;
+            }
+
+            updateSlideshowCounter(isFullscreen);
+        }
+
+        function toggleSlideshow(isFullscreen = false) {
+            isSlideShowPlaying = !isSlideShowPlaying;
+
+            const btn = isFullscreen
+                ? document.getElementById('slideshowPauseBtnFull')
+                : document.getElementById('slideshowPauseBtn');
+
+            if (isSlideShowPlaying) {
+                btn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                startSlideshow();
+            } else {
+                btn.innerHTML = '<i class="fas fa-play"></i> Play';
+                stopSlideshow();
+            }
+        }
+
+        function updateSlideshowCounter(isFullscreen = false) {
+            const counter = isFullscreen
+                ? document.getElementById('slideshowCounterFull')
+                : document.getElementById('slideshowCounter');
+
+            if (counter && allPhotos.length > 0) {
+                counter.textContent = `${currentSlideIndex + 1} / ${allPhotos.length}`;
+            }
+        }
+
+        // BUG FIX 3: Fullscreen slideshow with fade-out controls
+        function openFullscreenSlideshow() {
+            const fullscreen = document.getElementById('slideshowFullscreen');
+            isFullscreenActive = true;
+            fullscreen.classList.add('active');
+            renderSlideshow(true);
+
+            // BUG FIX 2: Restart slideshow specifically for fullscreen
+            if (isSlideShowPlaying) {
+                stopSlideshow(); // Stop the regular slideshow
+                // Start fullscreen slideshow
+                slideshowInterval = setInterval(() => {
+                    nextSlide(true); // true = fullscreen mode
+                }, SLIDESHOW_INTERVAL);
+            }
+
+            showFullscreenControls();
+            resetFullscreenMouseTimeout();
+        }
+
+        function closeFullscreenSlideshow() {
+            const fullscreen = document.getElementById('slideshowFullscreen');
+            isFullscreenActive = false;
+            fullscreen.classList.remove('active');
+
+            if (fullscreenMouseTimeout) {
+                clearTimeout(fullscreenMouseTimeout);
+            }
+
+            // BUG FIX 2: Restart regular slideshow after closing fullscreen
+            if (isSlideShowPlaying && allPhotos.length > 1) {
+                stopSlideshow();
+                slideshowInterval = setInterval(() => {
+                    nextSlide(false); // false = regular mode
+                }, SLIDESHOW_INTERVAL);
+            }
+        }
+
+        // BUG FIX 3: Show/hide fullscreen controls
+        function showFullscreenControls() {
+            const controls = document.getElementById('slideshowControlsFull');
+            const info = document.getElementById('slideshowInfoFull');
+            const closeBtn = document.querySelector('.slideshow-fullscreen .fullscreen-close');
+
+            if (controls) controls.classList.remove('hidden');
+            if (info) info.classList.remove('hidden');
+            if (closeBtn) closeBtn.style.opacity = '1';
+        }
+
+        function hideFullscreenControls() {
+            const controls = document.getElementById('slideshowControlsFull');
+            const info = document.getElementById('slideshowInfoFull');
+            const closeBtn = document.querySelector('.slideshow-fullscreen .fullscreen-close');
+
+            if (controls) controls.classList.add('hidden');
+            if (info) info.classList.add('hidden');
+            if (closeBtn) closeBtn.style.opacity = '0';
+        }
+
+        function resetFullscreenMouseTimeout() {
+            if (!isFullscreenActive) return;
+
+            // Clear existing timeout
+            if (fullscreenMouseTimeout) {
+                clearTimeout(fullscreenMouseTimeout);
+            }
+
+            // Show controls
+            showFullscreenControls();
+
+            // Hide after 3 seconds of no movement
+            fullscreenMouseTimeout = setTimeout(() => {
+                hideFullscreenControls();
+            }, 3000);
+        }
+
+        // BUG FIX 3: Track mouse movement in fullscreen
+        document.getElementById('slideshowFullscreen').addEventListener('mousemove', resetFullscreenMouseTimeout);
+
+        function openLightbox(index) {
+            currentPhotoIndex = index;
+            const photo = filteredPhotos[index];
+
+            document.getElementById('lightboxImg').src = photo.url;
+            document.getElementById('lightboxUploader').textContent = photo.uploaderName || 'Guest';
+            document.getElementById('lightboxDate').textContent = new Date(photo.timestamp).toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function changePhoto(direction) {
+            currentPhotoIndex += direction;
+            if (currentPhotoIndex < 0) currentPhotoIndex = filteredPhotos.length - 1;
+            if (currentPhotoIndex >= filteredPhotos.length) currentPhotoIndex = 0;
+            openLightbox(currentPhotoIndex);
+        }
+
+        async function deleteCurrentPhoto() {
+            const password = prompt('Enter admin password to delete this photo:');
+            if (password !== ADMIN_PASSWORD) {
+                alert('Incorrect password!');
+                return;
+            }
+
+            if (!confirm('Permanently delete this photo?')) return;
+
+            const photo = filteredPhotos[currentPhotoIndex];
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/photos/${photo.id}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: password })
+                });
+
+                if (response.ok) {
+                    alert('Photo deleted successfully!');
+                    closeLightbox();
+                    await loadPhotos();
+                } else {
+                    alert('Failed to delete photo.');
+                }
+            } catch (error) {
+                console.error('Error deleting photo:', error);
+                alert('Server error.');
+            }
+        }
+
+        // BUG FIX 1: Separate function to trigger file input
+        function triggerFileInput() {
+            // Create a new file input each time
+            const oldInput = document.getElementById('photoInput');
+            const newInput = document.createElement('input');
+            newInput.type = 'file';
+            newInput.id = 'photoInput';
+            newInput.accept = 'image/*';
+            newInput.multiple = true;
+            newInput.style.display = 'none';
+
+            // Replace old input with new one
+            oldInput.parentNode.replaceChild(newInput, oldInput);
+
+            // Add event listener to new input
+            newInput.addEventListener('change', handleFileUpload);
+
+            // Trigger click
+            newInput.click();
+        }
+
+        async function handleFileUpload(e) {
+            const files = Array.from(e.target.files);
+            if (files.length === 0) return;
+
+            const uploaderName = prompt('Your name (optional):') || 'Guest';
+            const uploadArea = document.getElementById('uploadArea');
+
+            uploadArea.style.pointerEvents = 'none';
+            uploadArea.classList.add('uploading');
+            uploadArea.innerHTML = `
+        <i class="fas fa-spinner fa-spin"></i>
+        <p style="font-weight: 600; margin-top: 15px;">Uploading ${files.length} photo(s)...</p>
+        <p style="font-size: 1rem;">Please wait</p>
+    `;
+
+            let uploaded = 0;
+            let failed = 0;
+
+            for (const file of files) {
+                if (file.type.startsWith('image/')) {
+                    const formData = new FormData();
+                    formData.append('photo', file);
+                    formData.append('uploaderName', uploaderName);
+
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/upload`, {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        if (response.ok) uploaded++;
+                        else failed++;
+                    } catch (error) {
+                        console.error('Upload error:', error);
+                        failed++;
+                    }
+                }
+            }
+
+            uploadArea.style.pointerEvents = 'auto';
+            uploadArea.classList.remove('uploading');
+            uploadArea.innerHTML = `
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 10px;">Click to Upload Photos</p>
+        <p style="font-size: 1rem;">or drag and drop your images here</p>
+        <p style="font-size: 0.85rem; margin-top: 10px; opacity: 0.7;">JPG, PNG • Max 10MB per photo</p>
+    `;
+
+            await loadPhotos();
+
+            let message = '';
+            if (uploaded > 0) message = `✅ ${uploaded} photo(s) uploaded successfully!`;
+            if (failed > 0) message += `\n⚠️ ${failed} photo(s) failed to upload.`;
+            if (message) alert(message);
+        }
+
+        // DRAG AND DROP
+        // DRAG AND DROP
+        const uploadArea = document.getElementById('uploadArea');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = 'var(--cream-dark)';
+            uploadArea.style.borderColor = 'var(--dark-olive)';
+            uploadArea.style.transform = 'translateY(-3px) scale(1.02)';
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.background = 'var(--white)';
+            uploadArea.style.borderColor = 'var(--wine-red)';
+            uploadArea.style.transform = 'scale(1)';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = 'var(--white)';
+            uploadArea.style.borderColor = 'var(--wine-red)';
+            uploadArea.style.transform = 'scale(1)';
+
+            const files = e.dataTransfer.files;
+
+            // Create new input and trigger upload directly
+            const newInput = document.createElement('input');
+            newInput.type = 'file';
+            newInput.id = 'photoInput-temp';
+            newInput.accept = 'image/*';
+            newInput.multiple = true;
+            newInput.style.display = 'none';
+
+            const dataTransfer = new DataTransfer();
+            Array.from(files).forEach(file => {
+                dataTransfer.items.add(file);
+            });
+
+            newInput.files = dataTransfer.files;
+            handleFileUpload({ target: newInput });
+        });
+
+        // EVENT LISTENERS
+        document.getElementById('sortFilter').addEventListener('change', applyFilters);
+        document.getElementById('uploaderFilter').addEventListener('change', applyFilters);
+
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            const fullscreenActive = document.getElementById('slideshowFullscreen').classList.contains('active');
+            const lightboxActive = document.getElementById('lightbox').classList.contains('active');
+
+            if (fullscreenActive) {
+                if (e.key === 'Escape') closeFullscreenSlideshow();
+                if (e.key === 'ArrowLeft') prevSlide(true);
+                if (e.key === 'ArrowRight') nextSlide(true);
+                if (e.key === ' ') {
+                    e.preventDefault();
+                    toggleSlideshow(true);
+                }
+            } else if (lightboxActive) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changePhoto(-1);
+                if (e.key === 'ArrowRight') changePhoto(1);
+            }
+        });
+
+        // REAL-TIME POLLING
+        function startRealtimePolling() {
+            setInterval(async () => {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/photos`);
+                    const data = await response.json();
+
+                    if (data.success && data.photos) {
+                        const currentPhotoIds = new Set(data.photos.map(p => p.id));
+                        const currentCount = data.photos.length;
+
+                        // Check for changes (new photos or deletions)
+                        if (currentCount !== previousPhotoCount ||
+                            currentPhotoIds.size !== previousPhotoIds.size ||
+                            ![...currentPhotoIds].every(id => previousPhotoIds.has(id))) {
+                            await loadPhotos(true);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Polling error:', error);
+                }
+            }, POLLING_INTERVAL);
+        }
+
+        // INITIAL LOAD
+        loadPhotos();
+        startRealtimePolling();
+
+        setInterval(() => {
+            updateStats();
+        }, 30000);
+    </script>
+</body>
+
+</html>

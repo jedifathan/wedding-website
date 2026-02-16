@@ -1,0 +1,3653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marwa & Zaki - Wedding Invitation</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co.com/zVprynPS/married-couple.png">
+    <link rel="shortcut icon" href="https://i.ibb.co.com/zVprynPS/married-couple.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-plum: #8B5D6B;
+            --wine-red: #6B3E48;
+            --dark-olive: #6B6E4A;
+            --sage-muted: #8A9B7A;
+            --dusty-rose: #C89BA3;
+            --mauve: #A8808A;
+            --cream-dark: #F5E9DC;
+            --warm-cream: #F0E4D7;
+            --white: #FFFFFF;
+            --dark: #3A3A3A;
+            --text-secondary: #6A6A6A;
+            --deep-burgundy: #5C3D46;
+            --moss-green: #5A5E3F;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            background: var(--warm-cream);
+            overflow-x: hidden;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .entrance-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--deep-plum) 0%, var(--dark-olive) 50%, var(--wine-red) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .entrance-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .entrance-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .entrance-content {
+            text-align: center;
+            color: var(--white);
+            animation: entranceFadeIn 1.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes entranceFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .entrance-initials {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 12vw, 8rem);
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .entrance-separator {
+            width: 100px;
+            height: 2px;
+            background: var(--white);
+            margin: 20px auto;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .entrance-text {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .entrance-btn {
+            background: var(--white);
+            color: var(--deep-plum);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .entrance-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-actions {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .fab-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--dark-olive);
+            color: var(--white);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(107, 110, 74, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(107, 110, 74, 0.6);
+        }
+
+        .fab-btn.gold {
+            background: linear-gradient(135deg, var(--deep-plum), var(--wine-red));
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .floating-actions {
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .fab-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            display: none;
+            align-items: center;
+            gap: 15px;
+            z-index: 99999 !important;
+            pointer-events: auto !important;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+            border: 2px solid var(--dark-olive);
+        }
+
+        .music-player.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .music-toggle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--dark-olive);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .music-close {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            margin-left: 5px;
+            border-left: 1px solid #eee;
+            display: none;
+            transition: color 0.3s ease;
+        }
+
+        .music-close:hover {
+            color: var(--wine-red);
+        }
+
+        .music-toggle:hover {
+            background: var(--deep-plum);
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .music-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .music-artist {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .music-player {
+                left: 15px;
+                bottom: 15px;
+            }
+        }
+
+        /* BRANCHING JOURNEY STYLES */
+        .journey-visual {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .journey-branches {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .journey-branches::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(180deg, var(--deep-plum), var(--dark-olive));
+        }
+
+        .branch {
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: var(--white);
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .branch:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .branch.marwa-branch {
+            border-color: var(--dusty-rose);
+        }
+
+        .branch.zaki-branch {
+            border-color: var(--sage-muted);
+        }
+
+        .branch-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .branch.marwa-branch .branch-icon {
+            color: var(--deep-plum);
+        }
+
+        .branch.zaki-branch .branch-icon {
+            color: var(--dark-olive);
+        }
+
+        .branch-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .branch.marwa-branch .branch-title {
+            color: var(--deep-plum);
+        }
+
+        .branch.zaki-branch .branch-title {
+            color: var(--dark-olive);
+        }
+
+        .branch-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .branch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 25px;
+            border: 2px solid;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .branch.marwa-branch .branch-btn {
+            border-color: var(--deep-plum);
+            color: var(--deep-plum);
+        }
+
+        .branch.marwa-branch .branch-btn:hover,
+        .branch.marwa-branch.active .branch-btn {
+            background: var(--deep-plum);
+            color: var(--white);
+        }
+
+        .branch.zaki-branch .branch-btn {
+            border-color: var(--dark-olive);
+            color: var(--dark-olive);
+        }
+
+        .branch.zaki-branch .branch-btn:hover,
+        .branch.zaki-branch.active .branch-btn {
+            background: var(--dark-olive);
+            color: var(--white);
+        }
+
+        .journey-merge {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--deep-plum), var(--dark-olive));
+            color: var(--white);
+            border-radius: 15px;
+            margin: 40px auto 50px;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .journey-merge i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .journey-merge h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .journey-merge p {
+            font-size: 1rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .journey-branches {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .journey-branches::after {
+                width: 2px;
+                height: 40px;
+            }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--dark-olive) 0%, var(--deep-plum) 50%, var(--wine-red) 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            color: var(--white);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .ampersand {
+            font-size: clamp(4rem, 10vw, 9rem);
+            font-weight: 300;
+            display: block;
+            margin: 30px 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .islamic-quote {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            max-width: 800px;
+            margin: 30px auto;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.2s forwards;
+            font-style: italic;
+        }
+
+        .save-date {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.5s forwards;
+            margin-top: 40px;
+        }
+
+        .date-info {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-family: 'Cormorant Garamond', serif;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.8s forwards;
+        }
+
+        .countdown {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease 2.1s forwards;
+        }
+
+        .countdown-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .countdown-value {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            display: block;
+            color: var(--white);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 400;
+            color: var(--deep-plum);
+            margin-bottom: 30px;
+        }
+
+        .decorative-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .decorative-divider::before,
+        .decorative-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--dusty-rose), transparent);
+        }
+
+        .decorative-divider i {
+            margin: 0 20px;
+            color: var(--dusty-rose);
+            font-size: 1.5rem;
+        }
+
+        .pull-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-style: italic;
+            color: var(--deep-plum);
+            text-align: center;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            position: relative;
+        }
+
+        .pull-quote::before,
+        .pull-quote::after {
+            content: '"';
+            font-size: 5rem;
+            color: var(--mauve);
+            opacity: 0.4;
+            position: absolute;
+            font-family: Georgia, serif;
+        }
+
+        .pull-quote::before {
+            top: -10px;
+            left: -10px;
+        }
+
+        .pull-quote::after {
+            bottom: -40px;
+            right: 10px;
+        }
+
+        .arabic-verse {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: var(--dark-olive);
+            margin-bottom: 15px;
+            line-height: 2;
+        }
+
+        .verse-translation {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 60px;
+        }
+
+        .story {
+            font-size: 1.1rem;
+            line-height: 2;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            color: var(--text-secondary);
+        }
+
+        .couple-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .couple-card {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--white) 100%);
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+            border: 3px solid var(--dusty-rose);
+            box-shadow: 0 10px 30px rgba(139, 93, 107, 0.2);
+        }
+
+        .couple-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 93, 107, 0.3);
+        }
+
+        .couple-icon {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--deep-plum), var(--wine-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+            box-shadow: 0 5px 20px rgba(107, 62, 72, 0.3);
+        }
+
+        .couple-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--deep-plum);
+        }
+
+        .couple-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .timeline {
+            background: var(--warm-cream);
+            position: relative;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--dark-olive), var(--deep-plum), var(--wine-red));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        .timeline-content {
+            width: calc(50% - 40px);
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            border: 2px solid var(--mauve);
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--dark-olive), var(--deep-plum));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--dusty-rose);
+            z-index: 2;
+        }
+
+        .timeline-date {
+            color: var(--wine-red);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--deep-plum);
+            margin-bottom: 10px;
+        }
+
+        .timeline-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 30px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even),
+            .timeline-item:nth-child(odd) {
+                flex-direction: row !important;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px) !important;
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+
+            .timeline-icon {
+                left: 30px;
+                transform: translateX(0);
+            }
+        }
+
+        .floral-pattern {
+            position: relative;
+        }
+
+        .floral-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(139, 93, 107, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(107, 110, 74, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(168, 128, 138, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .floating-flowers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: floatFlower 20s infinite ease-in-out;
+        }
+
+        .flower:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+            font-size: 2.5rem;
+        }
+
+        .flower:nth-child(2) {
+            left: 20%;
+            animation-delay: 2s;
+            font-size: 1.8rem;
+        }
+
+        .flower:nth-child(3) {
+            left: 30%;
+            animation-delay: 4s;
+            font-size: 2.2rem;
+        }
+
+        .flower:nth-child(4) {
+            left: 50%;
+            animation-delay: 1s;
+            font-size: 2rem;
+        }
+
+        .flower:nth-child(5) {
+            left: 70%;
+            animation-delay: 3s;
+            font-size: 2.3rem;
+        }
+
+        .flower:nth-child(6) {
+            left: 85%;
+            animation-delay: 5s;
+            font-size: 1.9rem;
+        }
+
+        .flower:nth-child(7) {
+            left: 15%;
+            animation-delay: 6s;
+            font-size: 2.1rem;
+        }
+
+        .flower:nth-child(8) {
+            left: 60%;
+            animation-delay: 2.5s;
+            font-size: 2.4rem;
+        }
+
+        @keyframes floatFlower {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.15;
+            }
+
+            90% {
+                opacity: 0.15;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .garden-corners {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .corner-flower {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.2;
+            color: var(--dusty-rose);
+        }
+
+        .corner-flower.top-left {
+            top: 20px;
+            left: 20px;
+            animation: gentle-sway 4s ease-in-out infinite;
+        }
+
+        .corner-flower.top-right {
+            top: 20px;
+            right: 20px;
+            animation: gentle-sway 4s ease-in-out infinite 1s;
+        }
+
+        .corner-flower.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            animation: gentle-sway 4s ease-in-out infinite 2s;
+        }
+
+        .corner-flower.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            animation: gentle-sway 4s ease-in-out infinite 3s;
+        }
+
+        @keyframes gentle-sway {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        .gazebo-decoration {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--dark-olive);
+            opacity: 0.15;
+            margin: 40px 0;
+        }
+
+        .leaf-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .leaf-divider i {
+            color: var(--moss-green);
+            font-size: 1.2rem;
+            opacity: 0.4;
+            animation: leaf-rustle 3s ease-in-out infinite;
+        }
+
+        .leaf-divider i:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .leaf-divider i:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .leaf-divider i:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+
+        .leaf-divider i:nth-child(5) {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes leaf-rustle {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: rotate(-10deg) scale(1.1);
+            }
+
+            75% {
+                transform: rotate(10deg) scale(0.9);
+            }
+        }
+
+        .flower-accent {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            display: inline-block;
+            animation: bloom 2s ease-in-out infinite;
+        }
+
+        @keyframes bloom {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .details {
+            background: var(--white);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .detail-card {
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--white) 100%);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--dark-olive);
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(107, 110, 74, 0.2);
+        }
+
+        .detail-icon {
+            font-size: 3rem;
+            color: var(--wine-red);
+            margin-bottom: 30px;
+        }
+
+        .detail-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--deep-plum);
+        }
+
+        .detail-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .maps {
+            background: var(--warm-cream);
+        }
+
+        .maps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .map-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 3px solid var(--mauve);
+        }
+
+        .map-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            padding: 30px;
+            color: var(--deep-plum);
+            text-align: center;
+            background: var(--cream-dark);
+        }
+
+        .map-card iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        .rsvp {
+            background: var(--white);
+        }
+
+        .rsvp-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--white) 100%);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--wine-red);
+        }
+
+        .rsvp-intro {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            flex: 1;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 15px;
+            border: 2px solid var(--mauve);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .radio-option input[type="radio"]:checked+label {
+            border-color: var(--dark-olive);
+            background: var(--dark-olive);
+            color: var(--white);
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid transparent;
+            background: var(--white);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--dark-olive);
+        }
+
+        .photo-upload {
+            background: var(--warm-cream);
+        }
+
+        .upload-container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .upload-intro {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--wine-red);
+            border-radius: 20px;
+            padding: 60px 30px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            background: var(--cream-dark);
+            border-color: var(--dark-olive);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--wine-red);
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .upload-note {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid var(--mauve);
+            text-align: left;
+        }
+
+        .upload-note ul {
+            margin: 10px 0 0 20px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .uploaded-photos {
+            margin-top: 40px;
+            min-height: 200px;
+        }
+
+        .uploaded-photo {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 3px solid var(--mauve);
+        }
+
+        .uploaded-photo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 93, 107, 0.2);
+        }
+
+        .uploaded-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .uploaded-photo button {
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .uploaded-photo:hover button {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .uploaded-photo button:hover {
+            background: rgba(255, 255, 255, 1) !important;
+            transform: scale(1.1);
+            color: var(--wine-red);
+        }
+
+        @media (hover: none) {
+            .uploaded-photo button {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .uploaded-photos>div:first-child {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--white);
+            cursor: pointer;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: var(--white);
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .lightbox-delete {
+            position: absolute;
+            top: 20px;
+            right: 80px;
+            font-size: 2rem;
+            color: var(--wine-red);
+            cursor: pointer;
+            z-index: 10000;
+            display: none;
+            transition: transform 0.2s;
+            background: rgba(255, 255, 255, 0.9);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-delete:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .message-board {
+            background: var(--white);
+        }
+
+        .message-board-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .message-form {
+            background: var(--cream-dark);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--mauve);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid transparent;
+            background: var(--white);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--dark-olive);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--dark-olive), var(--deep-plum));
+            color: var(--white);
+            border: none;
+            padding: 15px 50px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 5px 20px rgba(107, 110, 74, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(107, 110, 74, 0.5);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .messages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .messages-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .messages-list::-webkit-scrollbar-track {
+            background: var(--cream-dark);
+            border-radius: 10px;
+        }
+
+        .messages-list::-webkit-scrollbar-thumb {
+            background: var(--dark-olive);
+            border-radius: 10px;
+        }
+
+        .messages-list::-webkit-scrollbar-thumb:hover {
+            background: var(--wine-red);
+        }
+
+        .message-card {
+            background: var(--cream-dark);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            animation: fadeInUp 0.5s ease;
+            border-left: 4px solid var(--mauve);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .message-author {
+            font-weight: 600;
+            color: var(--deep-plum);
+            font-size: 1.1rem;
+        }
+
+        .message-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .message-text {
+            color: var(--dark);
+            line-height: 1.8;
+            word-wrap: break-word;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--dark-olive);
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: var(--dark-olive);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--dark-olive) 0%, var(--deep-plum) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px;
+            min-height: auto;
+        }
+
+        .footer-icon {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .footer .islamic-closing {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            color: var(--white);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: var(--white);
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 20px;
+            }
+
+            .message-form,
+            .rsvp-container,
+            .upload-container {
+                padding: 30px 20px;
+            }
+
+            .couple-grid,
+            .details-grid {
+                gap: 30px;
+            }
+
+            .maps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown {
+                gap: 20px;
+            }
+
+            .countdown-item {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="entrance-overlay" id="entranceOverlay">
+        <div class="entrance-content">
+            <div class="entrance-initials">M & Z</div>
+            <div class="entrance-separator"></div>
+            <p class="entrance-text">We're Getting Married</p>
+            <button class="entrance-btn" onclick="openInvitation()">
+                <i class="fas fa-envelope-open"></i> Open Invitation
+            </button>
+        </div>
+    </div>
+
+    <div class="floating-actions">
+        <button class="fab-btn gold" onclick="scrollToSection('rsvp')" title="RSVP">
+            <i class="fas fa-calendar-check"></i>
+        </button>
+        <button class="fab-btn" onclick="scrollToSection('message-board')" title="Leave a Message">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+        <button class="fab-btn" onclick="scrollToSection('maps')" title="Location">
+            <i class="fas fa-map-marker-alt"></i>
+        </button>
+    </div>
+
+    <div class="music-player">
+        <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">
+            <i class="fas fa-play" id="musicIcon"></i>
+        </button>
+        <div class="music-info">
+            <div class="music-title">The Moment</div>
+            <div class="music-artist">Kenny G</div>
+        </div>
+        <button class="music-close" id="musicCloseBtn" onclick="closeMusicPlayer()" title="Close Player">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <section class="hero section" id="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="floating-flowers">
+            <div class="flower">🌸</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌼</div>
+            <div class="flower">🌷</div>
+            <div class="flower">🌹</div>
+            <div class="flower">🌻</div>
+            <div class="flower">🌸</div>
+            <div class="flower">🌺</div>
+        </div>
+        <div class="hero-content">
+            <div id="personalGreeting">
+                <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p
+                    style="font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; opacity: 0.9;">
+                    Assalamu'alaikum
+                </p>
+                <p
+                    style="font-size: clamp(1.5rem, 3vw, 2rem); font-family: 'Cormorant Garamond', serif; margin-bottom: 30px;">
+                    Dear <span id="guestName"
+                        style="color: var(--white); font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);"></span>
+                </p>
+                <p
+                    style="font-size: clamp(0.9rem, 2vw, 1.1rem); max-width: 600px; margin: 0 auto 40px; line-height: 1.8; opacity: 0.95;">
+                    You are cordially invited to celebrate the wedding of
+                </p>
+            </div>
+
+            <h1>Marwa</h1>
+            <span class="ampersand">&</span>
+            <h2>Zaki</h2>
+            <p class="islamic-quote">
+                "And among His signs is that He created for you spouses from among yourselves so that you may find
+                comfort in them. And He has placed between you compassion and mercy."
+                <br><small>(Qur'an 30:21)</small>
+            </p>
+            <p class="save-date">Save The Date</p>
+            <p class="date-info">February 15, 2026</p>
+
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="about section floral-pattern">
+        <div class="garden-corners">
+            <div class="corner-flower top-left">🌺</div>
+            <div class="corner-flower top-right">🌸</div>
+            <div class="corner-flower bottom-left">🌼</div>
+            <div class="corner-flower bottom-right">🌷</div>
+        </div>
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Our Story</h2>
+                <div class="decorative-divider">
+                    <i class="fas fa-heart"></i>
+                </div>
+
+                <p class="arabic-verse">وَجَعَلْنَا بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+                <p class="verse-translation">"And We have placed between you affection and mercy"</p>
+
+                <div class="pull-quote">
+                    Love is a journey that begins with faith and grows with trust
+                </div>
+
+                <div class="leaf-divider">
+                    <i class="fas fa-leaf"></i>
+                    <i class="fas fa-leaf"></i>
+                    <i class="fas fa-leaf"></i>
+                    <i class="fas fa-leaf"></i>
+                    <i class="fas fa-leaf"></i>
+                </div>
+
+                <p class="story">
+                    Alhamdulillah, with the grace and blessings of Allah SWT, we joyfully announce the union of our
+                    hearts. What began as a blessed meeting has grown into a journey of faith, love, and companionship.
+                    As we prepare to take this sacred step in our lives, we invite you to join us in celebrating this
+                    beautiful beginning, witnessed by family and friends we hold dear.
+                </p>
+
+                <div class="couple-grid">
+                    <div class="couple-card">
+                        <div class="couple-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>The Bride</h3>
+                        <p><strong>Marwa Aliifah Muthmainnah</strong></p>
+                        <p>Daughter of Hari Agung Adrianto & Ade Irma Rufaidah</p>
+                    </div>
+
+                    <div class="couple-card">
+                        <div class="couple-icon">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <h3>The Groom</h3>
+                        <p><strong>Muhammad Zaki Fuadi</strong></p>
+                        <p>Son of Yayan Barlian & Nuraeni</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline section">
+        <div class="container">
+            <h2 class="section-title">Our Journey</h2>
+            <div class="decorative-divider">
+                <i class="fas fa-infinity"></i>
+            </div>
+
+            <div class="journey-visual">
+                <p
+                    style="max-width: 700px; margin: 0 auto 40px; color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem;">
+                    Two separate journeys of growth, faith, and preparation—each led by divine guidance—now converging
+                    into one shared path.
+                </p>
+
+                <div class="journey-branches">
+                    <div class="branch marwa-branch" onclick="showJourney('marwa')" id="marwaBranch">
+                        <div class="branch-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="branch-title">Marwa's Journey</div>
+                        <div class="branch-subtitle">A season of growth, service, and intentional preparation</div>
+                        <div class="branch-btn">
+                            <i class="fas fa-book-open"></i> View Her Path
+                        </div>
+                    </div>
+
+                    <div class="branch zaki-branch" onclick="showJourney('zaki')" id="zakiBranch">
+                        <div class="branch-icon">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <div class="branch-title">Zaki's Journey</div>
+                        <div class="branch-subtitle">Learning to lead, serve, and center faith in all things</div>
+                        <div class="branch-btn">
+                            <i class="fas fa-book-open"></i> View His Path
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- MARWA'S INDIVIDUAL TIMELINE -->
+            <div class="timeline-container" id="marwaTimeline" style="display: none;">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2022</div>
+                        <h3 class="timeline-title">A Season of Growth</h3>
+                        <p class="timeline-text" id="marwa2022" data-i18n="marwa.2022">
+                            Marwa entered a season of growth by joining Rumah Kepemimpinan. During this time, she
+                            actively engaged in organizational activities, academic pursuits, and personal
+                            development—learning to refine herself and embrace the process of becoming.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2023</div>
+                        <h3 class="timeline-title">Serving with Purpose</h3>
+                        <p class="timeline-text" id="marwa2023" data-i18n="marwa.2023">
+                            Alongside her peers at Rumah Kepemimpinan, Marwa took part in a community service program
+                            aimed at nurturing self-esteem among elementary school students. At this stage, marriage was
+                            not yet part of her immediate plans; she chose instead to guard her heart and focus on
+                            personal growth.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024</div>
+                        <h3 class="timeline-title">Learning to Lead and Care</h3>
+                        <p class="timeline-text" id="marwa2024" data-i18n="marwa.2024">
+                            With a growing desire to extend her impact, Marwa was entrusted with the role of Learning
+                            Facilitator at Rumah Kepemimpinan. After a period of sincere istikharah and reflection, she
+                            accepted this responsibility. Through this role, she learned emotional regulation, household
+                            management, and the meaning of sincerity in accompanying and caring for others—early
+                            provisions she would later recognize as preparation for marriage.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">June 2025</div>
+                        <h3 class="timeline-title">Preparing with Intention</h3>
+                        <p class="timeline-text" id="marwa2025" data-i18n="marwa.2025">
+                            After completing her undergraduate studies, Marwa began preparing more intentionally for
+                            marriage. Recognizing marriage as a lifelong act of worship, she sought guidance through
+                            Islamic lectures, premarital mentoring, and heartfelt conversations with family and close
+                            friends, while continuing to guard herself during the season of waiting.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZAKI'S INDIVIDUAL TIMELINE -->
+            <div class="timeline-container" id="zakiTimeline" style="display: none;">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2022</div>
+                        <h3 class="timeline-title">Preparing for Purpose</h3>
+                        <p class="timeline-text" id="zaki2022" data-i18n="zaki.2022">
+                            Zaki began his journey as an awardee of Rumah Kepemimpinan. During this phase, he learned
+                            the importance of preparing, safeguarding, and striving for dreams—so that they may one day
+                            bring benefit to others.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2023</div>
+                        <h3 class="timeline-title">Growth Through Service</h3>
+                        <p class="timeline-text" id="zaki2023" data-i18n="zaki.2023">
+                            His active involvement in organizations, community service, and various self-development
+                            opportunities enriched his growth. In this season, Zaki came to appreciate the role of
+                            companionship in life's journey, while gradually learning the meaning and responsibility of
+                            building a family.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024</div>
+                        <h3 class="timeline-title">Faith at the Center</h3>
+                        <p class="timeline-text" id="zaki2024" data-i18n="zaki.2024">
+                            Zaki began to center his relationships around faith, learning to place Allah at the heart of
+                            every intention. After completing his undergraduate studies, he was entrusted with the role
+                            of facilitator at Rumah Kepemimpinan—a responsibility that was not initially planned, yet
+                            embraced with careful consideration and accountability.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-kaaba"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">June 2025</div>
+                        <h3 class="timeline-title">Learning to Accompany</h3>
+                        <p class="timeline-text" id="zaki2025" data-i18n="zaki.2025">
+                            Upon completing his master's degree, Zaki gained valuable lessons through the process of
+                            accompanying and mentoring 21 awardees in the dormitory. During this time, he grew in
+                            self-understanding and began attending marriage mentoring sessions as part of his
+                            preparation for the sacred responsibility of family life.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TWO PATHS ONE DESTINATION BOX (Always visible after clicking a branch) -->
+            <div class="journey-merge" id="mergeBox" style="margin-top: 50px;">
+                <i class="fas fa-infinity"></i>
+                <h3>Two Paths, One Destination</h3>
+                <p>Late November 2025, with guidance and prayer, two journeys began to intertwine—leading to a shared
+                    commitment blessed by family, faith, and divine will.</p>
+                <button onclick="toggleSharedTimeline()" id="sharedTimelineBtn"
+                    style="margin-top: 20px; padding: 10px 25px; background: var(--white); color: var(--deep-plum); border: 2px solid var(--white); border-radius: 25px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 500; transition: all 0.3s ease;">
+                    <i class="fas fa-book-open"></i> View Their Path
+                </button>
+            </div>
+
+            <!-- SHARED MERGED TIMELINE -->
+            <div class="timeline-container" id="sharedTimeline" style="display: none; margin-top: 40px;">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Late November 2025</div>
+                        <h3 class="timeline-title">Beginning the Process</h3>
+                        <p class="timeline-text" id="sharedLateNov2025" data-i18n="shared.lateNov">
+                            With guidance from a mentor, the process began intentionally and with care.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Early December 2025</div>
+                        <h3 class="timeline-title">Nazhar & Meaningful Conversations</h3>
+                        <p class="timeline-text" id="sharedEarlyDec2025" data-i18n="shared.earlyDec">
+                            We met to discuss our values, principles, and hopes for the future, with the involvement of
+                            our mentor and families.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Mid December 2025</div>
+                        <h3 class="timeline-title">Istikharah & Reflection</h3>
+                        <p class="timeline-text" id="sharedMidDec2025" data-i18n="shared.midDec">
+                            A time of prayer, seeking Allah's guidance in this important decision.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-praying-hands"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">January 2026</div>
+                        <h3 class="timeline-title">Moving Forward Together</h3>
+                        <p class="timeline-text" id="sharedJan2026" data-i18n="shared.jan2026">
+                            With the blessing of both families and clear hearts, we decided to move forward in building
+                            our future together.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">February 2026</div>
+                        <h3 class="timeline-title">Our Wedding Day</h3>
+                        <p class="timeline-text" id="sharedFeb2026" data-i18n="shared.feb2026">
+                            Alhamdulillah, we begin our forever together, surrounded by those we love.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="details section floral-pattern" id="details">
+        <div class="floating-flowers">
+            <div class="flower">🌸</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌼</div>
+            <div class="flower">🌷</div>
+            <div class="flower">🌹</div>
+            <div class="flower">🌻</div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">Wedding Details</h2>
+            <div class="gazebo-decoration">
+                <i class="fas fa-torii-gate"></i>
+            </div>
+
+            <div style="max-width: 1200px; margin: 60px auto 0;">
+                <!-- Top Row: Akad Nikah (Left) and Walimah Section (Right) -->
+                <div class="details-top-grid" style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 40px;">
+                    <!-- Akad Nikah Card -->
+                    <div class="detail-card">
+                        <div class="detail-icon" style="font-size: 3rem; color: var(--deep-plum);">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <h3 style="font-size: 2rem; margin-bottom: 15px;">Akad Nikah</h3>
+                        <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 20px;">07.30 - 08.45 WIB</p>
+                        <div class="leaf-divider" style="margin: 20px 0;">
+                            <i class="fas fa-leaf"></i>
+                            <i class="fas fa-leaf"></i>
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <p style="margin: 5px 0;">Kebun Inti Farm</p>
+                        <p style="margin: 5px 0;">Bogor, West Java</p>
+                        <p style="margin: 5px 0;">Indonesia</p>
+                    </div>
+
+                    <!-- Walimah Section (Right Side) -->
+                    <div>
+                        <!-- Walimah Header -->
+                        <div style="text-align: center; margin-bottom: 25px;">
+                            <h3
+                                style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--deep-plum); margin-bottom: 10px;">
+                                Walimah (Reception)
+                            </h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 10px;">Kebun Inti Farm, Bogor</p>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                                For everyone's comfort, the walimah reception will be held in several sessions.
+                            </p>
+                        </div>
+
+                        <!-- Two Session Cards Side by Side -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+                            <!-- Session 1 -->
+                            <div class="detail-card" style="border-top-color: var(--dusty-rose);">
+                                <div
+                                    style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px;">
+                                    <i class="fas fa-users" style="color: var(--dusty-rose); font-size: 1.3rem;"></i>
+                                    <h4
+                                        style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; color: var(--deep-plum); margin: 0;">
+                                        Session 1 — Family, Relatives, Session 1 Guests
+                                    </h4>
+                                </div>
+                                <p style="font-size: 1.05rem; font-weight: 600; margin-bottom: 12px;">09.30 - 11.00 WIB
+                                </p>
+                                <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                    We invite our extended family, relatives, and session 1 guests to attend this session.
+                                </p>
+                            </div>
+
+                            <!-- Session 2 -->
+                            <div class="detail-card" style="border-top-color: var(--dusty-rose);">
+                                <div
+                                    style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px;">
+                                    <i class="fas fa-user-friends"
+                                        style="color: var(--dusty-rose); font-size: 1.3rem;"></i>
+                                    <h4
+                                        style="font-family: 'Montserrat', sans-serif; font-size: 0.95rem; color: var(--deep-plum); margin: 0;">
+                                        Session 2 — Friends and Session 2 Guests
+                                    </h4>
+                                </div>
+                                <p style="font-size: 1.05rem; font-weight: 600; margin-bottom: 12px;">10.45 - 13.00 WIB
+                                </p>
+                                <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
+                                    We invite our friends and session 2 guests to attend this session.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Notice Box (Under Walimah) -->
+                        <div
+                            style="background: linear-gradient(135deg, rgba(139, 93, 107, 0.1), rgba(107, 110, 74, 0.1)); padding: 20px; border-radius: 15px; border-left: 4px solid var(--dusty-rose); text-align: center;">
+                            <i class="fas fa-info-circle"
+                                style="color: var(--deep-plum); font-size: 1.3rem; margin-bottom: 8px;"></i>
+                            <p style="color: var(--dark); line-height: 1.6; margin: 0; font-size: 0.95rem;">
+                                The division of sessions is a recommendation for everyone's comfort.<br>
+                                We greatly appreciate your presence at whichever time works best for you.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dress Code Card (Full Width) -->
+                <div class="detail-card" style="border-top-color: var(--dark-olive);">
+                    <div class="detail-icon" style="font-size: 3rem; color: var(--wine-red);">
+                        <i class="fas fa-hands-praying"></i>
+                    </div>
+                    <h3 style="font-size: 2rem; margin-bottom: 15px;">Dress Code</h3>
+                    <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 15px;">Modest Attire</p>
+                    <div class="leaf-divider" style="margin: 20px 0;">
+                        <i class="fas fa-leaf"></i>
+                        <i class="fas fa-leaf"></i>
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <p style="color: var(--text-secondary); line-height: 1.8;">
+                        Please wear modest and respectful clothing. 
+                    </p>
+		    <p>The event will take place in a garden area.<br>We recommend wearing comfortable footwear <br>so you can walk around and enjoy the event more freely.</p>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            @media (max-width: 968px) {
+                .details section>div>div>div:first-child {
+                    grid-template-columns: 1fr !important;
+                }
+
+                /* ensure the top details grid stacks on smaller screens */
+                .details-top-grid {
+                    grid-template-columns: 1fr !important;
+                    grid-auto-rows: auto;
+                    gap: 20px !important;
+                }
+
+                .details section>div>div>div:first-child>div:last-child>div:nth-child(2) {
+                    grid-template-columns: 1fr !important;
+                }
+            }
+        </style>
+    </section>
+
+    <section class="maps section" id="maps">
+        <div class="container">
+            <h2 class="section-title">Location</h2>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="map-card">
+                    <h3>Wedding Venue</h3>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.6153225776757!2d106.75254728885497!3d-6.570138599999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c5b5de5ced15%3A0xa0de11e46c5d0283!2sKebun%20Inti%20Farm%20Bogor!5e0!3m2!1sen!2sid!4v1768169392980!5m2!1sen!2sid"
+                        style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rsvp section" id="rsvp">
+        <div class="container">
+            <h2 class="section-title">RSVP</h2>
+            <div class="decorative-divider">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+
+            <div class="rsvp-container">
+                <p class="rsvp-intro">
+                    We would be honored by your presence at our wedding celebration. Please let us know if you'll be
+                    able to join us.
+                </p>
+
+                <div class="success-message" id="rsvpSuccessMessage">
+                    <i class="fas fa-check-circle"></i> Thank you! Your RSVP has been received.
+                </div>
+                <div class="error-message" id="rsvpErrorMessage">
+                    <i class="fas fa-exclamation-circle"></i> <span id="rsvpErrorText"></span>
+                </div>
+
+                <form id="rsvpForm">
+                    <div class="form-group">
+                        <label for="rsvpName">Full Name *</label>
+                        <input type="text" id="rsvpName" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Will you attend? *</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="attendYes" name="attendance" value="yes" required>
+                                <label for="attendYes">
+                                    <i class="fas fa-check-circle"></i><br>
+                                    Yes, I'll be there
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="attendNo" name="attendance" value="no">
+                                <label for="attendNo">
+                                    <i class="fas fa-times-circle"></i><br>
+                                    Sorry, can't make it
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rsvpPhone">Phone Number</label>
+                        <input type="tel" id="rsvpPhone" maxlength="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numGuests">Number of Guests</label>
+                        <select id="numGuests">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5+ Guests</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rsvpMessage">Any special requirements in the venue?</label>
+                        <textarea id="rsvpMessage" maxlength="300"
+                            placeholder="e.g. Need a nursing room"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="rsvpSubmitBtn">
+                        <i class="fas fa-paper-plane"></i> Submit RSVP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="photo-upload section floral-pattern">
+        <div class="garden-corners">
+            <div class="corner-flower top-left">🌻</div>
+            <div class="corner-flower top-right">🌹</div>
+            <div class="corner-flower bottom-left">🌺</div>
+            <div class="corner-flower bottom-right">🌸</div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">
+                <span class="flower-accent">🌸</span>
+                Share Your Photos
+                <span class="flower-accent">🌸</span>
+            </h2>
+            <div class="decorative-divider">
+                <i class="fas fa-images"></i>
+            </div>
+
+            <div class="upload-container">
+                <p class="upload-intro">
+                    We would love to see the wedding day through your eyes. Some moments are best remembered together.
+                    If you capture any photos during our celebration and wish to share them, this space is open for you.
+                </p>
+
+                <div class="upload-area" onclick="document.getElementById('photoInput').click()">
+                    <input type="file" id="photoInput" accept="image/*" multiple style="display: none;"
+                        onchange="handlePhotoUpload(event)">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p class="upload-text">Click to upload photos</p>
+                    <p class="upload-hint">or drag and drop your images here</p>
+                    <p class="upload-hint" style="margin-top: 10px; font-size: 0.8rem;">Max 10MB per photo • Full
+                        resolution • JPG, PNG supported</p>
+                </div>
+
+                <div class="upload-note">
+                    <strong style="color: var(--sage-green);">📸 Photo Guidelines:</strong>
+                    <ul>
+                        <li>Photos are shared publicly with all guests</li>
+                        <li>You'll be asked for your name when uploading</li>
+                        <li>Keep photos family-friendly and appropriate</li>
+                        <li>Maximum 10MB per photo (full resolution supported)</li>
+                    </ul>
+                </div>
+
+                <div class="uploaded-photos" id="uploadedPhotos">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading photos...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">×</span>
+        <span class="lightbox-delete" id="lightboxDeleteBtn" onclick="deleteCurrentLightboxPhoto()"
+            title="Delete Photo">
+            <i class="fas fa-trash"></i>
+        </span>
+        <span class="lightbox-nav lightbox-prev" onclick="changeLightboxImage(-1)">❮</span>
+        <span class="lightbox-nav lightbox-next" onclick="changeLightboxImage(1)">❯</span>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+        </div>
+    </div>
+
+    <section class="message-board section" id="message-board">
+        <div class="container">
+            <h2 class="section-title">Wishes & Du'a</h2>
+
+            <div class="message-board-container">
+                <div class="message-form">
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> Jazakallahu khairan! Your message has been posted.
+                    </div>
+                    <div class="error-message" id="errorMessage">
+                        <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+                    </div>
+
+                    <form id="messageForm">
+                        <div class="form-group">
+                            <label for="name" id="labelName">Your Name *</label>
+                            <input type="text" id="name" name="name" required maxlength="50">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" id="labelMessage">Your Wishes & Du'a *</label>
+                            <textarea id="message" name="message" required maxlength="500"
+                                placeholder="Share your wishes and prayers for the couple..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> Send Du'a
+                        </button>
+                    </form>
+                </div>
+
+                <div id="messagesContainer">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading messages...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-icon">
+            <i class="fas fa-mosque"></i>
+        </div>
+        <p>Marwa & Zaki</p>
+        <p>February 15, 2026</p>
+        <p class="islamic-closing">بَارَكَ اللّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا</p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.9;">
+            May Allah bless you and shower His blessings upon you
+        </p>
+    </footer>
+
+    <!-- Language toggle + lightweight translations (EN default, ID available) -->
+    <script>
+        (function(){
+            const translations = {
+                "We're Getting Married": 'We\'re Getting Married',
+                'Open Invitation': 'Buka Undangan',
+                'RSVP': 'RSVP',
+                'Leave a Message': 'Tinggalkan Pesan',
+                'Location': 'Lokasi',
+                'Save The Date': 'Catat Tanggalnya',
+                'Days': 'Hari',
+                'Hours': 'Jam',
+                'Minutes': 'Menit',
+                'Seconds': 'Detik',
+                'Our Story': 'Kisah Kami',
+                'Our Journey': 'Perjalanan Kami',
+                "View Her Path": 'Lihat Perjalanannya',
+                "View His Path": 'Lihat Perjalanannya',
+                'Two Paths, One Destination': 'Dua Jalan, Satu Tujuan',
+                'View Their Path': 'Lihat Perjalanan Mereka',
+                'Wedding Details': 'Detail Pernikahan',
+                'Wedding Venue': 'Tempat Pernikahan',
+                "We would be honored by your presence at our wedding celebration. Please let us know if you'll be\nable to join us.": 'Kami merasa terhormat dengan kehadiran Anda pada perayaan pernikahan kami. Mohon beri tahu jika Anda dapat hadir.',
+                'Thank you! Your RSVP has been received.': 'Terima kasih! RSVP Anda telah diterima.',
+                'Full Name *': 'Nama Lengkap *',
+                'Will you attend? *': 'Apakah Anda akan hadir? *',
+                "Yes, I'll be there": 'Ya, saya akan hadir',
+                "Sorry, can't make it": 'Maaf, tidak dapat hadir',
+                'Phone Number': 'Nomor Telepon',
+                'Number of Guests': 'Jumlah Tamu',
+                'Any special requirements in the venue?': 'Apakah ada kebutuhan khusus di tempat acara?',
+                'Submit RSVP': 'Kirim RSVP',
+                'Share Your Photos': 'Bagikan Foto Anda',
+                'Click to upload photos': 'Klik untuk mengunggah foto',
+                'or drag and drop your images here': 'atau seret & lepas gambar Anda di sini',
+                'Photo Guidelines:': 'Panduan Foto:',
+                'Photos are shared publicly with all guests': 'Foto dibagikan secara publik kepada semua tamu',
+                "You'll be asked for your name when uploading": 'Anda akan diminta nama saat mengunggah',
+                'Keep photos family-friendly and appropriate': 'Pastikan foto aman untuk keluarga dan sesuai',
+                'Max 10MB per photo (full resolution supported)': 'Maks 10MB per foto (resolusi penuh didukung)',
+                'Loading photos...': 'Memuat foto...',
+                'No photos yet. Be the first to share a moment!': 'Belum ada foto. Jadilah yang pertama berbagi momen!',
+                "Wishes & Du'a": 'Harapan & Doa',
+                'Your Name *': 'Nama Anda *',
+                "Your Wishes & Du'a *": 'Harapan & Doa Anda *',
+                'Share your wishes and prayers for the couple...': 'Bagikan harapan dan doa Anda untuk pasangan...',
+                "Send Du'a": 'Kirim Doa',
+                'May Allah bless you and shower His blessings upon you': 'Semoga Allah memberkati Anda dan melimpahkan berkah-Nya kepada Anda',
+                'Honorable Guest': 'Tamu Yang Terhormat',
+                'No messages yet. Be the first to share your wishes and du\'a!': 'Belum ada pesan. Jadilah yang pertama berbagi harapan dan doa!',
+                'Please fill in all fields.': 'Silakan isi semua kolom.',
+                'Input exceeds maximum length.': 'Input melebihi batas maksimum.',
+                'Failed to post message. Please try again.': 'Gagal mengirim pesan. Silakan coba lagi.',
+                'Posting...': 'Mengirim...',
+                'Submitting...': 'Mengirim...',
+                'Your name (optional):': 'Nama Anda (opsional):',
+                'Enter admin password to delete this photo:': 'Masukkan kata sandi admin untuk menghapus foto ini:',
+                'Incorrect password!': 'Kata sandi salah!',
+                'Permanently delete this photo?': 'Hapus foto ini secara permanen?',
+                'Photo deleted!': 'Foto terhapus!',
+                'Failed to delete.': 'Gagal menghapus.',
+                'Server error.': 'Kesalahan server.',
+                'Failed to submit RSVP. Please try again or contact us directly.': 'Gagal mengirim RSVP. Silakan coba lagi atau hubungi kami langsung.'
+                ,
+                // additional site-wide translations
+                'Two separate journeys of growth, faith, and preparation, each led by divine guidance, now converging\n                    into one shared path.': 'Dua perjalanan terpisah tentang pertumbuhan, iman, dan persiapan individu, dipandu oleh niat dan petunjuk yang suci, kini bersatu menuju satu jalan bersama.' ,
+                "Marwa entered a season of growth by joining Rumah Kepemimpinan. During this time, she\n                            actively engaged in organizational activities, academic pursuits, and personal\n                            development, learning to refine herself and embrace the process of becoming.": 'Marwa memulai fase pertumbuhan baru dengan bergabung bersama Rumah Kepemimpinan. Di sana, ia aktif berproses dalam organisasi, akademik, dan pengembangan diri, menata langkah dan memperluas makna belajar.' ,
+                'marwa.2022': 'Marwa memulai fase pertumbuhan baru dengan bergabung bersama Rumah Kepemimpinan. Di sana, ia aktif berproses dalam organisasi, akademik, dan pengembangan diri, menata langkah dan memperluas makna belajar.',
+                "Alongside her peers at Rumah Kepemimpinan, Marwa took part in a community service program\n                            aimed at nurturing self-esteem among elementary school students. At this stage, marriage was\n                            not yet part of her immediate plans; she chose instead to guard her heart and focus on\n                            personal growth.": 'Bersama teman-teman Rumah Kepemimpinan, Marwa terlibat dalam program pengabdian masyarakat untuk menumbuhkan kepercayaan diri siswa sekolah dasar. Pada fase ini, pernikahan belum menjadi rencana terdekat. Marwa memilih untuk belajar menjaga hati dan fokus pada perbaikan diri.' ,
+                'marwa.2023': 'Bersama teman-teman Rumah Kepemimpinan, Marwa terlibat dalam program pengabdian masyarakat untuk menumbuhkan kepercayaan diri siswa sekolah dasar. Pada fase ini, pernikahan belum menjadi rencana terdekat. Marwa memilih untuk belajar menjaga hati dan fokus pada perbaikan diri.',
+                "With a growing desire to extend her impact, Marwa was entrusted with the role of Learning\n                            Facilitator at Rumah Kepemimpinan. After a period of sincere istikharah and reflection, she\n                            accepted this responsibility. Through this role, she learned emotional regulation, household\n                            management, and the meaning of sincerity in accompanying and caring for others—early\n                            provisions she would later recognize as preparation for marriage.": 'Niat untuk menyebarkan lebih banyak kebaikan membawanya mengemban amanah sebagai fasilitator putri di Rumah Kepemimpinan. Peran ini menjadi ruang belajar tentang regulasi emosi, manajemen rumah tangga, dan ketulusan dalam membersamai, bekal awal yang kelak bermakna dalam perjalanan menuju pernikahan.' ,
+                'marwa.2024': 'Niat untuk menyebarkan lebih banyak kebaikan membawanya mengemban amanah sebagai fasilitator putri di Rumah Kepemimpinan. Peran ini menjadi ruang belajar tentang regulasi emosi, manajemen rumah tangga, dan ketulusan dalam membersamai, bekal awal yang kelak bermakna dalam perjalanan menuju pernikahan.',
+                "After completing her undergraduate studies, Marwa began preparing more intentionally for\n                            marriage. Recognizing marriage as a lifelong act of worship, she sought guidance through\n                            Islamic lectures, premarital mentoring, and heartfelt conversations with family and close\n                            friends, while continuing to guard herself during the season of waiting.": 'Setelah menyelesaikan studi sarjananya, Marwa mulai mempersiapkan diri dengan lebih matang. Menyadari bahwa pernikahan adalah ibadah terpanjang, Marwa menyiapkan diri dengan mengikuti kajian, mentoring pranikah, serta diskusi bersama keluarga dan sahabat, sembari menjaga diri dalam masa penantian.' ,
+                'marwa.2025': 'Setelah menyelesaikan studi sarjananya, Marwa mulai mempersiapkan diri dengan lebih matang. Menyadari bahwa pernikahan adalah ibadah terpanjang, Marwa menyiapkan diri dengan mengikuti kajian, mentoring pranikah, serta diskusi bersama keluarga dan sahabat, sembari menjaga diri dalam masa penantian.',
+                // shared timeline keys
+                'shared.lateNov': 'Akhir November 2025, dengan bimbingan dan doa, dua perjalanan mulai saling terkait—mengarah pada komitmen bersama yang diberkati oleh keluarga, iman, dan kehendak ilahi.',
+                'shared.earlyDec': 'Kami bertemu untuk berdiskusi tentang nilai, prinsip, dan harapan kami untuk masa depan, dengan keterlibatan mentor dan keluarga.',
+                'shared.midDec': 'Kami menata waktu untuk berdoa, memohon petunjuk Allah dalam keputusan proses yang penting ini.',
+                'shared.jan2026': 'Dengan restu kedua keluarga dan hati yang tulus, kami memutuskan untuk melangkah maju membangun masa depan kami bersama.',
+                'shared.feb2026': 'Alhamdulillah, perjalanan abadi kami dimulai, dikelilingi oleh orang-orang yang kami cintai.',
+
+                "Zaki began his journey as an awardee of Rumah Kepemimpinan. During this phase, he learned\n                            the importance of preparing, safeguarding, and striving for dreams—so that they may one day\n                            bring benefit to others.": 'Zaki memulai perjalanannya sebagai awardee Rumah Kepemimpinan. Pada fase ini ia belajar, bahwa mimpi perlu disiapkan, dijaga, dan diperjuangkan agar kelak dapat memberi manfaat yang lebih luas bagi sesama.' ,
+                'zaki.2022': 'Zaki memulai perjalanannya sebagai awardee Rumah Kepemimpinan. Pada fase ini ia belajar, bahwa mimpi perlu disiapkan, dijaga, dan diperjuangkan agar kelak dapat memberi manfaat yang lebih luas bagi sesama.',
+                "His active involvement in organizations, community service, and various self-development\n                            opportunities enriched his growth. In this season, Zaki came to appreciate the role of\n                            companionship in life's journey, while gradually learning the meaning and responsibility of\n                            building a family.": 'Keterlibatan dalam organisasi, pengabdian masyarakat, dan berbagai ruang pengembangan diri banyak memperkaya proses pengembangan diri zaki. Di fase ini pula, Zaki merasakan pentingnya kehadiran orang-orang terdekat dalam perjalanan hidup, sekaligus mulai mempelajari makna dan tanggung jawab dalam membangun rumah tangga.' ,
+                'zaki.2023': 'Keterlibatan dalam organisasi, pengabdian masyarakat, dan berbagai ruang pengembangan diri banyak memperkaya proses pengembangan diri zaki. Di fase ini pula, Zaki merasakan pentingnya kehadiran orang-orang terdekat dalam perjalanan hidup, sekaligus mulai mempelajari makna dan tanggung jawab dalam membangun rumah tangga.',
+                "Zaki began to center his relationships around faith, learning to place Allah at the heart of\n                            every intention. After completing his undergraduate studies, he was entrusted with the role\n                            of facilitator at Rumah Kepemimpinan—a responsibility that was not initially planned, yet\n                            embraced with careful consideration and accountability.": 'Zaki mulai menata relasi dengan lebih melibatkan Allah sebagai poros utama. Setelah menyelesaikan studi sarjana, Zaki mengemban amanah fasilitator Rumah Kepemimpinan, sebuah peran yang awalnya tidak direncanakan, namun dijalani dengan penuh pertimbangan dan rasa tanggung jawab.' ,
+                'zaki.2024': 'Zaki mulai menata relasi dengan lebih melibatkan Allah sebagai poros utama. Setelah menyelesaikan studi sarjana, Zaki mengemban amanah fasilitator Rumah Kepemimpinan, sebuah peran yang awalnya tidak direncanakan, namun dijalani dengan penuh pertimbangan dan rasa tanggung jawab.',
+                "Upon completing his master's degree, Zaki gained valuable lessons through the process of\n                            accompanying and mentoring 21 awardees in the dormitory. During this time, he grew in\n                            self-understanding and began attending marriage mentoring sessions as part of his\n                            preparation for the sacred responsibility of family life.": 'Menyelesaikan studi magisternya, Zaki memperoleh banyak pelajaran berharga melalui proses membersamai 21 orang di asrama. Di fase ini, ia semakin berusaha mengenal diri dan mulai mengikuti mentoring pernikahan sebagai ikhtiar menyiapkan amanah keluarga.' ,
+                'zaki.2025': 'Menyelesaikan studi magisternya, Zaki memperoleh banyak pelajaran berharga melalui proses membersamai 21 orang di asrama. Di fase ini, ia semakin berusaha mengenal diri dan mulai mengikuti mentoring pernikahan sebagai ikhtiar menyiapkan amanah keluarga.',
+
+                'Beginning the Process': 'Awal Mula Proses',
+                'With guidance from a mentor, the process began intentionally and with care.': 'Dengan bimbingan mentor, proses dimulai dengan penuh kehati-hatian.',
+                'Nazhar & Meaningful Conversations': 'Nazhar & Diskusi Penuh Makna',
+                'We met to discuss our values, principles, and hopes for the future, with the involvement of\n                            our mentor and families.': 'Kami bertemu untuk berdiskusi tentang nilai, prinsip, dan harapan kami untuk masa depan, dengan keterlibatan mentor dan keluarga.',
+                'Istikharah & Reflection': 'Istikharah & Refleksi',
+                'A time of prayer, seeking Allah\'s guidance in this important decision.': 'Kami menata waktu untuk berdoa, memohon petunjuk Allah dalam keputusan proses yang penting ini.',
+                'Moving Forward Together': 'Melangkah Bersama',
+                'With the blessing of both families and clear hearts, we decided to move forward in building\n                            our future together.': 'Dengan restu kedua keluarga dan hati yang tulus, kami memutuskan untuk melangkah maju membangun masa depan kami bersama.',
+                'Our Wedding Day': 'Hari Pernikahan Kami',
+                'Alhamdulillah, we begin our forever together, surrounded by those we love.': 'Alhamdulillah, perjalanan abadi kami dimulai, dikelilingi oleh orang-orang yang kami cintai.',
+
+                "Marwa's Journey": 'Perjalanan Marwa',
+                "Zaki's Journey": 'Perjalanan Zaki',
+                'A season of growth, service, and intentional preparation': 'Musim pertumbuhan, pengabdian, dan persiapan yang direncanakan',
+                'Learning to lead, serve, and center faith in all things': 'Pembelajaran dalam memimpin, melayani, dan menempatkan iman sebagai pusat segala hal',
+                'Love is a journey that begins with faith and grows with trust': 'Cinta adalah perjalanan yang dimulai dengan iman dan tumbuh dengan kepercayaan',
+
+                'The Bride': 'Pengantin Wanita',
+                'The Groom': 'Pengantin Pria',
+
+                'Two Paths, One Destination': 'Dua Jalan, Satu Tujuan',
+
+                'Walimah (Reception)': 'Walimah (Resepsi)',
+                "For everyone's comfort, the walimah reception will be held in several sessions.": 'Demi kenyamanan bersama, resepsi walimah akan diadakan dalam beberapa sesi.',
+                'Session 1 — Family, Relatives, Session 1 Guests': 'Sesi 1 — Keluarga, Kerabat, Tamu Undangan Sesi 1',
+                'We invite our extended family, relatives, and session 1 guests to attend this session.': 'Kami mengundang keluarga besar, kerabat, dan tamu undangan sesi 1 untuk menghadiri sesi ini.',
+                'Session 2 — Friends and Session 2 Guests': 'Sesi 2 — Teman-teman & Tamu Undangan Sesi 2',
+                'We invite our friends and session 2 guests to attend this session.': 'Kami mengundang teman-teman dan tamu undangan sesi 2 untuk menghadiri sesi ini.',
+                'The division of sessions is a recommendation for everyone\'s comfort.\n                                We greatly appreciate your presence at whichever time works best for you.': 'Pembagian sesi adalah rekomendasi demi kenyamanan bersama. Kami sangat menghargai kehadiran Anda pada waktu yang paling sesuai bagi Anda.' ,
+
+                'Modest Attire': 'Pakaian Sopan',
+                'Please wear modest and respectful clothing.': 'Mohon kenakan pakaian yang sopan dan menghormati.',
+		        'The event will take place in a garden area.': 'Acara akan berlangsung di area taman.',
+                'We recommend wearing comfortable footwear': 'Kami menyarankan menggunakan alas kaki yang nyaman',
+                'so you can walk around and enjoy the event more freely.': 'agar Anda bisa berjalan dan menikmati acara dengan lebih leluasa.',	
+                'Click to upload photos': 'Klik untuk mengunggah foto',
+                'or drag and drop your images here': 'atau seret & lepas gambar Anda di sini',
+                '📸 Photo Guidelines:': '📸 Panduan Foto:',
+
+                'Loading messages...': 'Memuat pesan...',
+                'Loading photos...': 'Memuat foto...',
+                'Uploading photos...': 'Mengunggah foto...',
+
+                'Previous': 'Sebelumnya',
+                'Next': 'Berikutnya',
+                'Page': 'Halaman',
+                /* removed generic 'of' translation to avoid partial-word replacements */
+
+                'Alhamdulillah, the big day is here! 🎉': 'Alhamdulillah, hari besar telah tiba! 🎉'
+                ,
+                // additional exact-match translations requested
+                'You are cordially invited to celebrate the wedding of': 'Anda dengan hormat diundang untuk merayakan pernikahan',
+                '"And among His signs is that He created for you spouses from among yourselves so that you may find\n                comfort in them. And He has placed between you compassion and mercy."': '"Dan di antara tanda-Nya, Dia menciptakan untukmu pasangan dari jenismu sendiri agar kamu merasa tenang bersama mereka. Dan Dia telah menempatkan di antara kalian kasih sayang dan rahmat."',
+                '"And among His signs is that He created for you spouses from among yourselves so that you may find': '"Dan di antara tanda-Nya, Dia menciptakan untukmu pasangan dari jenismu sendiri agar kamu merasa tenang bersama mereka',
+                'comfort in them. And He has placed between you compassion and mercy."': 'ketenangan bersama mereka. Dan Dia telah menempatkan di antara kalian kasih sayang dan rahmat."',
+                '"And We have placed between you affection and mercy"': '"Dan Kami telah menempatkan di antara kalian kasih sayang dan rahmat"',
+                'Alhamdulillah, with the grace and blessings of Allah SWT, we joyfully announce the union of our': 'Alhamdulillah, dengan rahmat dan berkah Allah SWT, kami dengan gembira mengumumkan persatuan',
+                'hearts. What began as a blessed meeting has grown into a journey of faith, love, and companionship.': 'hati kami. Apa yang dimulai sebagai pertemuan yang diberkati telah tumbuh menjadi perjalanan iman, cinta, dan kebersamaan.',
+                'As we prepare to take this sacred step in our lives, we invite you to join us in celebrating this': 'Saat kami mempersiapkan langkah suci ini dalam hidup kami, kami mengundang Anda untuk bergabung merayakan',
+                'beautiful beginning, witnessed by family and friends we hold dear.': 'awal yang indah ini, disaksikan oleh keluarga dan sahabat yang kami cintai.',
+                'Daughter of Hari Agung Adrianto & Ade Irma Rufaidah': 'Putri dari Hari Agung Adrianto & Ade Irma Rufaidah',
+                'Son of Yayan Barlian & Nuraeni': 'Putra dari Yayan Barlian & Nuraeni',
+                'A Season of Growth': 'Musim Pertumbuhan',
+                'Serving with Purpose': 'Mengabdi dengan Tujuan',
+                'Learning to Lead and Care': 'Belajar Memimpin dan Merawat',
+                'Preparing with Intention': 'Mempersiapkan dengan Niat',
+                'June 2025': 'Juni 2025',
+                'Preparing for Purpose': 'Mempersiapkan untuk Tujuan',
+                'Growth Through Service': 'Pertumbuhan Melalui Pengabdian',
+                'Faith at the Center': 'Iman sebagai Pusat',
+                'Learning to Accompany': 'Belajar Mendampingi',
+                'Late November 2025, with guidance and prayer, two journeys began to intertwine—leading to a shared': 'Akhir November 2025, dengan bimbingan dan doa, dua perjalanan mulai saling terkait—mengarah pada komitmen bersama yang diberkati oleh keluarga, iman, dan kehendak ilahi.',
+                'Late November 2025': 'Akhir November 2025',
+                'Early December 2025': 'Awal Desember 2025',
+                'Mid December 2025': 'Pertengahan Desember 2025',
+                'January 2026': 'Januari 2026',
+                'February 2026': 'Februari 2026',
+                'The division of sessions is a recommendation for everyone\'s comfort.<br>': 'Pembagian sesi adalah rekomendasi demi kenyamanan bersama.<br>',
+                'The division of sessions is a recommendation for everyone\'s comfort.': 'Pembagian sesi adalah rekomendasi demi kenyamanan bersama.',
+                'We would be honored by your presence at our wedding celebration. Please let us know if you\'ll be able to join us.': 'Kami merasa terhormat dengan kehadiran Anda pada perayaan pernikahan kami. Mohon beri tahu jika Anda dapat hadir.',
+                'e.g. Need a nursing room': 'cth : Butuh ruang menyusui',
+                'We would love to see the wedding day through your eyes. Some moments are best remembered together.': 'Kami ingin melihat hari pernikahan melalui mata Anda. Beberapa momen paling indah dikenang bersama.',
+                'We would love to see the wedding day through your eyes. Some moments are best remembered together. If you capture any photos during our celebration and wish to share them, this space is open for you.': 'Kami ingin melihat hari pernikahan melalui mata Anda. Beberapa momen paling indah dikenang bersama. Jika Anda mengabadikan foto selama perayaan kami dan ingin membagikannya, ruang ini terbuka untuk Anda.',
+                '1 Guest': '1 Tamu',
+                '2 Guests': '2 Tamu',
+                '3 Guests': '3 Tamu',
+                '4 Guests': '4 Tamu',
+                '5+ Guests': '5+ Tamu'
+                ,
+                // removed overlapping fragment key to avoid duplicate replacements
+                'We greatly appreciate your presence at whichever time works best for you.': 'Kami sangat menghargai kehadiran Anda pada waktu yang paling sesuai bagi Anda.'
+                ,
+                'Your Name *': 'Nama Anda *'
+            };
+
+            // expose translator for dynamic JS
+            window.getSiteLang = function(){ return localStorage.getItem('siteLang') || 'en'; };
+            window.translate = function(key){
+                if(window.getSiteLang() === 'id') return translations[key] || key;
+                return key;
+            };
+
+            function applyTranslationsToAttributes(langMap){
+                const attrs = ['title','placeholder','aria-label','alt','value'];
+                document.querySelectorAll('*').forEach(el=>{
+                    attrs.forEach(a=>{
+                        if(el.hasAttribute && el.hasAttribute(a)){
+                            const v = el.getAttribute(a);
+                            if(!v) return;
+                            Object.keys(langMap).forEach(k=>{
+                                try {
+                                    const pattern = escapeRegExp(k).replace(/\s+/g, '\\s+');
+                                    const re = new RegExp(pattern, 'g');
+                                    let vNew = null;
+                                    if(re.test(v)) vNew = v.replace(re, langMap[k]);
+                                    if(vNew && vNew !== v) el.setAttribute(a, vNew);
+                                } catch(e) {
+                                    if(v.includes(k)) el.setAttribute(a, v.split(k).join(langMap[k]));
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+
+            function escapeRegExp(str) {
+                return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function applyTranslations(lang){
+                if(lang !== 'id') return; // EN is default; only apply ID when requested
+                const map = translations;
+                const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+                const nodes = [];
+                while(walker.nextNode()) nodes.push(walker.currentNode);
+
+                nodes.forEach(node => {
+                    let text = node.nodeValue;
+                    if(!text || !text.trim()) return;
+                    Object.keys(map).forEach(k => {
+                        try {
+                            // match keys flexibly with any whitespace (handles newlines/indentation)
+                            const pattern = escapeRegExp(k).replace(/\\\s\+/g, '\\\\s+').replace(/\s+/g, '\\s+');
+                            const re = new RegExp(pattern, 'g');
+                            if(re.test(text)) text = text.replace(re, map[k]);
+                        } catch (e) {
+                            // fallback to simple replace
+                            if(text.includes(k)) text = text.split(k).join(map[k]);
+                        }
+                    });
+                    node.nodeValue = text;
+                });
+
+                // Attributes
+                applyTranslationsToAttributes(map);
+
+                // Selector-based translations for multi-node or complex content
+                const selectorTranslations = {
+                    '#mergeBox p': map['Late November 2025, with guidance and prayer, two journeys began to intertwine—leading to a shared'] || 'Akhir November 2025, dengan bimbingan dan doa, dua perjalanan mulai saling terkait—mengarah pada komitmen bersama yang diberkati oleh keluarga, iman, dan kehendak ilahi.',
+                    '.upload-intro': map['We would love to see the wedding day through your eyes. Some moments are best remembered together. If you capture any photos during our celebration and wish to share them, this space is open for you.'] || 'Kami ingin melihat hari pernikahan melalui mata Anda. Beberapa momen paling indah dikenang bersama. Jika Anda mengabadikan foto selama perayaan kami dan ingin membagikannya, ruang ini terbuka untuk Anda.',
+                    '.rsvp-intro': map['We would be honored by your presence at our wedding celebration. Please let us know if you\'ll be able to join us.'] || 'Kami merasa terhormat dengan kehadiran Anda pada perayaan pernikahan kami. Mohon beri tahu jika Anda dapat hadir.',
+                    '#marwaTimeline .timeline-item:first-child .timeline-text': 'Marwa memulai fase pertumbuhan baru dengan bergabung bersama Rumah Kepemimpinan. Di sana, ia aktif berproses dalam organisasi, akademik, dan pengembangan diri, menata langkah dan memperluas makna belajar.'
+                };
+
+                Object.keys(selectorTranslations).forEach(sel=>{
+                    try{
+                        const el = document.querySelector(sel);
+                        if(el && selectorTranslations[sel]) el.textContent = selectorTranslations[sel];
+                    }catch(e){}
+                });
+
+                // Apply translations for elements using data-i18n attributes
+                function applyDataI18nTranslations(map){
+                    try{
+                        document.querySelectorAll('[data-i18n]').forEach(el => {
+                            const key = el.getAttribute('data-i18n');
+                            if(!key) return;
+                            // preserve original English text so we can restore it
+                            if(!el.dataset.en) el.dataset.en = (el.textContent || '').trim();
+                            const siteLang = window.getSiteLang ? window.getSiteLang() : (localStorage.getItem('siteLang') || 'en');
+                            if(siteLang === 'id'){
+                                const translated = map && map[key] ? map[key] : (window.translate ? window.translate(key) : null);
+                                if(translated) el.textContent = translated;
+                            } else {
+                                // restore original English
+                                el.textContent = el.dataset.en || '';
+                            }
+                        });
+                    }catch(e){}
+                }
+
+                // run data-i18n translations now
+                try{ applyDataI18nTranslations(map); }catch(e){}
+            }
+
+            function revertToEnglish(){
+                // easiest way: reload page to original state when switching back to EN
+                location.reload();
+            }
+
+            function createLangToggle(){
+                const btn = document.createElement('button');
+                btn.id = 'langToggle';
+                btn.style.cssText = 'position:fixed;top:18px;right:18px;z-index:99999;padding:8px 12px;border-radius:20px;border:2px solid rgba(255,255,255,0.9);background:linear-gradient(135deg,var(--deep-plum),var(--wine-red));color:#fff;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.18);';
+                // Force default to English on page load. If 'siteLang' was previously set to 'id',
+                // clear it so the site opens in English by default.
+                if (localStorage.getItem('siteLang') === 'id') {
+                    try { localStorage.removeItem('siteLang'); } catch(e){}
+                }
+                const saved = localStorage.getItem('siteLang') || 'en';
+                // show both language codes so guests immediately notice language option
+                btn.innerHTML = '<span class="lang-en" style="padding:4px 8px;border-radius:12px;margin-right:6px;">EN</span><span style="opacity:0.7;margin:0 4px;">/</span><span class="lang-id" style="padding:4px 8px;border-radius:12px;">ID</span>';
+                btn.title = 'Switch language (EN / ID)';
+
+                function setLangVisual(lang){
+                    const en = btn.querySelector('.lang-en');
+                    const id = btn.querySelector('.lang-id');
+                    if(!en || !id) return;
+                    if(lang === 'id'){
+                        en.style.opacity = '0.7';
+                        en.style.background = 'transparent';
+                        en.style.fontWeight = '600';
+                        id.style.opacity = '1';
+                        id.style.background = 'rgba(255,255,255,0.18)';
+                        id.style.fontWeight = '700';
+                    } else {
+                        id.style.opacity = '0.7';
+                        id.style.background = 'transparent';
+                        id.style.fontWeight = '600';
+                        en.style.opacity = '1';
+                        en.style.background = 'rgba(255,255,255,0.18)';
+                        en.style.fontWeight = '700';
+                    }
+                }
+
+                btn.addEventListener('click', ()=>{
+                    const cur = localStorage.getItem('siteLang') || 'en';
+                    if(cur === 'en'){
+                        localStorage.setItem('siteLang','id');
+                        applyTranslations('id');
+                        setLangVisual('id');
+                        try{ applyDynamicLabels(); }catch(e){}
+                    } else {
+                        localStorage.setItem('siteLang','en');
+                        revertToEnglish();
+                        setLangVisual('en');
+                    }
+                });
+                document.body.appendChild(btn);
+                // set initial visual state
+                try{ setLangVisual(saved); }catch(e){}
+                // If user previously selected Indonesian, apply now
+                if(saved === 'id') {
+                    applyTranslations('id');
+                    try{ setLangVisual('id'); }catch(e){}
+                    try{ applyDynamicLabels(); }catch(e){}
+                }
+            }
+
+                // helper to set a few dynamic labels reliably
+                function applyDynamicLabels(){
+                    try{
+                        const ln = document.getElementById('labelName');
+                        if(ln) ln.textContent = window.translate('Your Name *');
+                        const lm = document.getElementById('labelMessage');
+                        if(lm) lm.textContent = window.translate("Your Wishes & Du'a *");
+                        const msgEl = document.getElementById('message');
+                        if(msgEl) msgEl.placeholder = window.translate('Share your wishes and prayers for the couple...');
+                        const submit = document.getElementById('submitBtn');
+                        if(submit) submit.innerHTML = '<i class="fas fa-paper-plane"></i> ' + window.translate("Send Du'a");
+                        // translate all timeline paragraphs by ID, but preserve/restore English originals
+                        const mappings = {
+                            'marwa2022': 'marwa.2022',
+                            'marwa2023': 'marwa.2023',
+                            'marwa2024': 'marwa.2024',
+                            'marwa2025': 'marwa.2025',
+                            'zaki2022': 'zaki.2022',
+                            'zaki2023': 'zaki.2023',
+                            'zaki2024': 'zaki.2024',
+                            'zaki2025': 'zaki.2025',
+                            'sharedLateNov2025': 'shared.lateNov',
+                            'sharedEarlyDec2025': 'shared.earlyDec',
+                            'sharedMidDec2025': 'shared.midDec',
+                            'sharedJan2026': 'shared.jan2026',
+                            'sharedFeb2026': 'shared.feb2026'
+                        };
+
+                        const siteLang = window.getSiteLang ? window.getSiteLang() : (localStorage.getItem('siteLang') || 'en');
+                        Object.keys(mappings).forEach(id => {
+                            const el = document.getElementById(id);
+                            if(!el) return;
+                            // store original English text once
+                            if(!el.dataset.en) el.dataset.en = (el.textContent || '').trim();
+                            if(siteLang === 'id'){
+                                const key = mappings[id];
+                                const translated = translations && translations[key] ? translations[key] : window.translate ? window.translate(key) : null;
+                                if(translated) el.textContent = translated;
+                            } else {
+                                // restore English
+                                el.textContent = el.dataset.en || '';
+                            }
+                        });
+                    }catch(e){}
+                }
+
+                // Create toggle as soon as DOM available and apply dynamic labels
+            if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ createLangToggle(); applyDynamicLabels(); });
+            else { createLangToggle(); applyDynamicLabels(); }
+        })();
+    </script>
+
+    <script>
+        window.audio = new Audio('https://marwazaki.life/uploads/Kenny-G-The-Moment.mp3');
+        window.audio.loop = true;
+        window.audio.volume = 0.15;
+        window.audio.currentTime = 0;
+        window.isPlaying = false;
+
+        window.openInvitation = function () {
+            const overlay = document.getElementById('entranceOverlay');
+            overlay.classList.add('hidden');
+            const player = document.querySelector('.music-player');
+            player.style.display = 'flex';
+            setTimeout(() => {
+                player.classList.add('visible');
+            }, 10);
+            playMusic();
+        };
+
+        window.toggleMusic = function () {
+            const icon = document.getElementById('musicIcon');
+            const closeBtn = document.getElementById('musicCloseBtn');
+            if (window.isPlaying) {
+                // Fade out
+                let volume = window.audio.volume;
+                const fadeOut = setInterval(() => {
+                    if (volume > 0.01) {
+                        volume -= 0.01;
+                        window.audio.volume = Math.max(0, volume);
+                    } else {
+                        clearInterval(fadeOut);
+                        window.audio.pause();
+                        window.audio.volume = 0.15; // Reset volume for next play
+                    }
+                }, 50);
+                icon.className = 'fas fa-play';
+                window.isPlaying = false;
+                closeBtn.style.display = 'block';
+            } else {
+                playMusic();
+                closeBtn.style.display = 'none';
+            }
+        };
+
+        function playMusic() {
+            window.audio.volume = 0; // Start at 0
+            window.audio.play().then(() => {
+                document.getElementById('musicIcon').className = 'fas fa-pause';
+                document.getElementById('musicCloseBtn').style.display = 'none';
+                window.isPlaying = true;
+
+                // Fade in
+                let volume = 0;
+                const fadeIn = setInterval(() => {
+                    if (volume < 0.15) {
+                        volume += 0.005;
+                        window.audio.volume = Math.min(0.15, volume);
+                    } else {
+                        clearInterval(fadeIn);
+                    }
+                }, 50);
+            }).catch(e => console.log("Autoplay blocked"));
+        }
+
+        // Pause audio when the page is being unloaded/hidden (closing tab or browser)
+        function pauseAudioOnPageExit(){
+            try{
+                if(window.audio && !window.audio.paused){
+                    window.audio.pause();
+                    window.isPlaying = false;
+                    const icon = document.getElementById('musicIcon');
+                    if(icon) icon.className = 'fas fa-play';
+                    const closeBtn = document.getElementById('musicCloseBtn');
+                    if(closeBtn) closeBtn.style.display = 'block';
+                }
+            }catch(e){}
+        }
+
+        window.addEventListener('pagehide', pauseAudioOnPageExit);
+        window.addEventListener('beforeunload', pauseAudioOnPageExit);
+        // Pause when the document becomes hidden (mobile browsers/backgrounded)
+        document.addEventListener('visibilitychange', function(){
+            if(document.visibilityState === 'hidden') pauseAudioOnPageExit();
+        });
+        // Also pause on window blur (some mobile browsers emit blur)
+        window.addEventListener('blur', pauseAudioOnPageExit);
+
+        window.closeMusicPlayer = function () {
+            const player = document.querySelector('.music-player');
+            player.classList.remove('visible');
+            setTimeout(() => {
+                player.style.display = 'none';
+            }, 1000);
+        };
+
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const particles = [];
+            const particleCount = 60;
+            const colors = ['rgba(200, 155, 163, 0.4)', 'rgba(138, 155, 122, 0.4)', 'rgba(168, 128, 138, 0.4)', 'rgba(255, 255, 255, 0.3)'];
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 3 + 1,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    speedY: Math.random() * 0.5 - 0.25,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        initParticles();
+
+        const API_BASE_URL = 'https://marwazaki.life/api';
+        const ADMIN_PASSWORD = 'marwazaki2026';
+        let currentPhotoPage = 0;
+        const photosPerPage = 6;
+        let allPhotos = [];
+
+        async function loadPhotos() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/photos`);
+                const data = await response.json();
+                if (!data.success || !data.photos || data.photos.length === 0) {
+                    showEmptyState();
+                    return;
+                }
+                allPhotos = data.photos;
+                displayPhotos();
+            } catch (error) {
+                console.error('Error loading photos:', error);
+                showEmptyState();
+            }
+        }
+
+        function showEmptyState() {
+            document.getElementById('uploadedPhotos').innerHTML = `
+                <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                    <i class="fas fa-images" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <p>No photos yet. Be the first to share a moment!</p>
+                </div>
+            `;
+        }
+
+        function displayPhotos() {
+            const container = document.getElementById('uploadedPhotos');
+            const totalPages = Math.ceil(allPhotos.length / photosPerPage);
+            const startIdx = currentPhotoPage * photosPerPage;
+            const endIdx = startIdx + photosPerPage;
+            const currentPhotos = allPhotos.slice(startIdx, endIdx);
+            container.innerHTML = '';
+            if (currentPhotos.length === 0) {
+                showEmptyState();
+                return;
+            }
+            const carousel = document.createElement('div');
+            carousel.style.cssText = 'display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px;';
+            currentPhotos.forEach((photo, index) => {
+                const globalIndex = startIdx + index;
+                const photoDiv = document.createElement('div');
+                photoDiv.className = 'uploaded-photo';
+                photoDiv.style.position = 'relative';
+                photoDiv.style.cursor = 'pointer';
+
+                photoDiv.onclick = () => openUploadLightbox(globalIndex);
+
+                const date = new Date(photo.timestamp).toLocaleDateString();
+
+                const img = document.createElement('img');
+                img.src = sanitizeUrl(photo.url);
+                img.alt = `By ${escapeHtml(photo.uploaderName)}`;
+                img.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+                img.loading = 'lazy';
+
+                const overlay = document.createElement('div');
+                overlay.style.cssText = 'position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 10px; color: white; font-size: 0.85rem;';
+
+                const nameDiv = document.createElement('div');
+                nameDiv.textContent = photo.uploaderName || 'Guest';
+
+                const dateDiv = document.createElement('div');
+                dateDiv.style.cssText = 'font-size: 0.75rem; opacity: 0.9;';
+                dateDiv.textContent = date;
+
+                overlay.appendChild(nameDiv);
+                overlay.appendChild(dateDiv);
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    deletePhoto(sanitizeInput(photo.id));
+                };
+                deleteBtn.style.cssText = 'position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.9); border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; color: var(--wine-red); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: all 0.3s ease;';
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+
+                photoDiv.appendChild(img);
+                photoDiv.appendChild(overlay);
+                photoDiv.appendChild(deleteBtn);
+                carousel.appendChild(photoDiv);
+            });
+            container.appendChild(carousel);
+            if (totalPages > 1) {
+                const pagination = document.createElement('div');
+                pagination.style.cssText = 'display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 30px;';
+                const prevDisabled = currentPhotoPage === 0;
+                const nextDisabled = currentPhotoPage >= totalPages - 1;
+
+                const prevBtn = document.createElement('button');
+                prevBtn.onclick = () => changePhotoPage(-1);
+                prevBtn.disabled = prevDisabled;
+                prevBtn.style.cssText = `padding: 10px 20px; background: ${prevDisabled ? '#ccc' : 'var(--dark-olive)'}; color: white; border: none; border-radius: 25px; cursor: ${prevDisabled ? 'not-allowed' : 'pointer'}; font-size: 1rem;`;
+                prevBtn.innerHTML = `<i class="fas fa-chevron-left"></i> ${window.translate('Previous')}`;
+
+                const pageInfo = document.createElement('span');
+                pageInfo.style.cssText = 'color: var(--text-secondary); font-weight: 500;';
+                pageInfo.textContent = `${window.translate('Page')} ${currentPhotoPage + 1} of ${totalPages}`;
+
+                const nextBtn = document.createElement('button');
+                nextBtn.onclick = () => changePhotoPage(1);
+                nextBtn.disabled = nextDisabled;
+                nextBtn.style.cssText = `padding: 10px 20px; background: ${nextDisabled ? '#ccc' : 'var(--dark-olive)'}; color: white; border: none; border-radius: 25px; cursor: ${nextDisabled ? 'not-allowed' : 'pointer'}; font-size: 1rem;`;
+                nextBtn.innerHTML = `${window.translate('Next')} <i class="fas fa-chevron-right"></i>`;
+
+                pagination.appendChild(prevBtn);
+                pagination.appendChild(pageInfo);
+                pagination.appendChild(nextBtn);
+                container.appendChild(pagination);
+            }
+        }
+
+        function sanitizeUrl(url) {
+            if (!url) return '';
+            if (url.startsWith('http://') || url.startsWith('https://')) {
+                return url;
+            }
+            return '';
+        }
+
+        let isUploadLightbox = false;
+        let currentImageIndex = 0;
+
+        function openUploadLightbox(index) {
+            isUploadLightbox = true;
+            currentImageIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const deleteBtn = document.getElementById('lightboxDeleteBtn');
+
+            img.src = allPhotos[index].url;
+            lightbox.classList.add('active');
+            deleteBtn.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function changeLightboxImage(direction) {
+            currentImageIndex += direction;
+            const img = document.getElementById('lightbox-img');
+
+            if (isUploadLightbox) {
+                if (currentImageIndex < 0) currentImageIndex = allPhotos.length - 1;
+                if (currentImageIndex >= allPhotos.length) currentImageIndex = 0;
+                img.src = allPhotos[currentImageIndex].url;
+            }
+        }
+
+        function deleteCurrentLightboxPhoto() {
+            const currentPhoto = allPhotos[currentImageIndex];
+            if (!currentPhoto || !currentPhoto.id) return;
+            deletePhoto(currentPhoto.id);
+            closeLightbox();
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target === this) closeLightbox();
+        });
+
+        window.changePhotoPage = function (direction) {
+            currentPhotoPage += direction;
+            displayPhotos();
+        };
+
+        async function handlePhotoUpload(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+            const uploadBtn = document.querySelector('.upload-area');
+            const originalContent = uploadBtn.innerHTML;
+            uploadBtn.innerHTML = '<div style="font-size: 2rem;"><i class="fas fa-spinner fa-spin"></i></div><p>' + window.translate('Uploading photos...') + '</p>';
+            let uploadedCount = 0;
+            let failedCount = 0;
+            const uploaderName = prompt(window.translate('Your name (optional):')) || 'Guest';
+            for (const file of files) {
+                if (file.type.startsWith('image/')) {
+                    const formData = new FormData();
+                    formData.append('photo', file);
+                    formData.append('uploaderName', uploaderName);
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/upload`, {
+                            method: 'POST',
+                            body: formData
+                        });
+                        if (response.ok) {
+                            uploadedCount++;
+                        } else {
+                            failedCount++;
+                        }
+                    } catch (error) {
+                        console.error('Error uploading:', error);
+                        failedCount++;
+                    }
+                }
+            }
+            uploadBtn.innerHTML = originalContent;
+            document.getElementById('photoInput').value = '';
+            setTimeout(async () => {
+                await loadPhotos();
+                let message = '';
+                if (uploadedCount > 0) message = `✅ ${uploadedCount} photo(s) uploaded!`;
+                if (failedCount > 0) message += `\n⚠️ ${failedCount} photo(s) failed.`;
+                if (message) alert(message);
+            }, 1000);
+        }
+
+        window.deletePhoto = async function (photoId) {
+            const password = prompt(window.translate('Enter admin password to delete this photo:'));
+            if (password !== ADMIN_PASSWORD) {
+                alert(window.translate('Incorrect password!'));
+                return;
+            }
+            if (!confirm(window.translate('Permanently delete this photo?'))) return;
+            try {
+                const response = await fetch(`${API_BASE_URL}/photos/${photoId}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: password })
+                });
+                if (response.ok) {
+                    alert(window.translate('Photo deleted!'));
+                    loadPhotos();
+                } else {
+                    alert(window.translate('Failed to delete.'));
+                }
+            } catch (error) {
+                console.error('Error deleting:', error);
+                alert(window.translate('Server error.'));
+            }
+        };
+
+        loadPhotos();
+
+        function showJourney(person) {
+            const marwaTimeline = document.getElementById('marwaTimeline');
+            const zakiTimeline = document.getElementById('zakiTimeline');
+            const mergeBox = document.getElementById('mergeBox');
+            const marwaBranch = document.getElementById('marwaBranch');
+            const zakiBranch = document.getElementById('zakiBranch');
+
+            if (person === 'marwa') {
+                if (marwaTimeline.style.display === 'block') {
+                    // Toggle off - hide everything
+                    marwaTimeline.style.display = 'none';
+                    mergeBox.style.display = 'block'; // Always show merge box
+                    marwaBranch.classList.remove('active');
+                } else {
+                    // Show Marwa's timeline
+                    marwaTimeline.style.display = 'block';
+                    zakiTimeline.style.display = 'none';
+                    mergeBox.style.display = 'block'; // Always show merge box
+                    marwaBranch.classList.add('active');
+                    zakiBranch.classList.remove('active');
+
+                    // Smooth scroll to timeline
+                    setTimeout(() => {
+                        marwaTimeline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            } else {
+                if (zakiTimeline.style.display === 'block') {
+                    // Toggle off - hide everything
+                    zakiTimeline.style.display = 'none';
+                    mergeBox.style.display = 'block'; // Always show merge box
+                    zakiBranch.classList.remove('active');
+                } else {
+                    // Show Zaki's timeline
+                    marwaTimeline.style.display = 'none';
+                    zakiTimeline.style.display = 'block';
+                    mergeBox.style.display = 'block'; // Always show merge box
+                    zakiBranch.classList.add('active');
+                    marwaBranch.classList.remove('active');
+
+                    // Smooth scroll to timeline
+                    setTimeout(() => {
+                        zakiTimeline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            }
+        }
+
+        function toggleSharedTimeline() {
+            const sharedTimeline = document.getElementById('sharedTimeline');
+            const sharedBtn = document.getElementById('sharedTimelineBtn');
+
+            if (sharedTimeline.style.display === 'block') {
+                // Toggle off
+                sharedTimeline.style.display = 'none';
+                sharedBtn.innerHTML = '<i class="fas fa-book-open"></i> View Their Path';
+            } else {
+                // Toggle on
+                sharedTimeline.style.display = 'block';
+                sharedBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Their Path';
+
+                // Smooth scroll to shared timeline
+                setTimeout(() => {
+                    sharedTimeline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+
+        const uploadArea = document.querySelector('.upload-area');
+        if (uploadArea) {
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.background = 'var(--cream-dark)';
+                uploadArea.style.borderColor = 'var(--dark-olive)';
+            });
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.background = 'var(--white)';
+                uploadArea.style.borderColor = 'var(--wine-red)';
+            });
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.background = 'var(--white)';
+                uploadArea.style.borderColor = 'var(--wine-red)';
+                const files = e.dataTransfer.files;
+                document.getElementById('photoInput').files = files;
+                handlePhotoUpload({ target: { files } });
+            });
+        }
+
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        const guestName = sanitizeInput(getUrlParameter('dear')) || "Honorable Guest";
+        document.getElementById('guestName').textContent = guestName;
+
+        const greeting = document.getElementById('personalGreeting');
+        greeting.style.opacity = '0';
+        greeting.style.animation = 'fadeInUp 1s ease forwards';
+
+        const weddingDate = new Date('2026-02-15T07:30:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.querySelector('.countdown').innerHTML = '<p style="font-size: 2rem;">Alhamdulillah, the big day is here! 🎉</p>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        let messages = [];
+
+        async function loadMessages() {
+            try {
+                const response = await fetch(`https://marwazaki.life/messages.php`);
+                const data = await response.json();
+
+                if (data.success && data.messages) {
+                    messages = data.messages;
+                    displayMessages(messages);
+                } else {
+                    displayMessages([]);
+                }
+            } catch (error) {
+                console.error('Error loading messages:', error);
+                displayMessages([]);
+            }
+        }
+
+        function displayMessages(msgs) {
+            const container = document.getElementById('messagesContainer');
+
+            if (!msgs || !Array.isArray(msgs) || msgs.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comments"></i>
+                        <p>No messages yet. Be the first to share your wishes and du'a!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '<div class="messages-list"></div>';
+            const listEl = container.querySelector('.messages-list');
+
+            msgs.forEach(msg => {
+                const messageCard = document.createElement('div');
+                messageCard.className = 'message-card';
+
+                const date = new Date(msg.timestamp);
+                const formattedDate = date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                messageCard.innerHTML = `
+                    <div class="message-header">
+                        <span class="message-author">${escapeHtml(msg.name)}</span>
+                        <span class="message-date">${formattedDate}</span>
+                    </div>
+                    <div class="message-text">${escapeHtml(msg.message)}</div>
+                `;
+
+                listEl.appendChild(messageCard);
+            });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function sanitizeInput(input) {
+            if (!input) return '';
+            return input.trim().replace(/[<>]/g, '');
+        }
+
+        loadMessages();
+
+        document.getElementById('messageForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+
+            const name = sanitizeInput(document.getElementById('name').value.trim());
+            const message = sanitizeInput(document.getElementById('message').value.trim());
+
+            if (!name || !message) {
+                errorText.textContent = window.translate('Please fill in all fields.');
+                errorMsg.classList.add('show');
+                setTimeout(() => errorMsg.classList.remove('show'), 3000);
+                return;
+            }
+
+            if (name.length > 50 || message.length > 500) {
+                errorText.textContent = window.translate('Input exceeds maximum length.');
+                errorMsg.classList.add('show');
+                setTimeout(() => errorMsg.classList.remove('show'), 3000);
+                return;
+            }
+
+                submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + window.translate('Posting...');
+
+            try {
+                const response = await fetch(`https://marwazaki.life/messages.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        message: message
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    await loadMessages();
+                    successMsg.classList.add('show');
+                    setTimeout(() => successMsg.classList.remove('show'), 3000);
+                    this.reset();
+                } else {
+                    throw new Error(data.error || 'Failed to post message');
+                }
+            } catch (error) {
+                console.error('Error posting message:', error);
+                errorText.textContent = window.translate('Failed to post message. Please try again.');
+                errorMsg.classList.add('show');
+                setTimeout(() => errorMsg.classList.remove('show'), 5000);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> ' + window.translate("Send Du'a");
+            }
+        });
+
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_FRA6OZRqUmJAD674WfnL5RMlVvRZzyLX35Y5i05Vf4xusXY07Gsto8Od8lkUfTQBCg/exec';
+
+        document.getElementById('rsvpForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('rsvpSubmitBtn');
+            const successMsg = document.getElementById('rsvpSuccessMessage');
+            const errorMsg = document.getElementById('rsvpErrorMessage');
+            const errorText = document.getElementById('rsvpErrorText');
+
+            const name = document.getElementById('rsvpName').value;
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const phone = document.getElementById('rsvpPhone').value || 'N/A';
+            const guests = document.getElementById('numGuests').value;
+            const message = document.getElementById('rsvpMessage').value || 'N/A';
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + window.translate('Submitting...');
+
+            const rsvpData = {
+                name: name,
+                attendance: attendance,
+                phone: phone,
+                numberOfGuests: guests,
+                message: message
+            };
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(rsvpData)
+                });
+
+                successMsg.classList.add('show');
+                setTimeout(() => successMsg.classList.remove('show'), 5000);
+                this.reset();
+
+                console.log('RSVP sent successfully:', rsvpData);
+
+            } catch (error) {
+                errorText.textContent = window.translate('Failed to submit RSVP. Please try again or contact us directly.');
+                errorMsg.classList.add('show');
+                setTimeout(() => errorMsg.classList.remove('show'), 5000);
+                console.error('RSVP error:', error);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> ' + window.translate('Submit RSVP');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.detail-card, .couple-card, .map-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>

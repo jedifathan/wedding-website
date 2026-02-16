@@ -1,0 +1,6 @@
+nohup: ignoring input
+Server running on port 3000
+API routes:
+  POST /upload
+  GET  /photos
+  DELETE /photos/:id
